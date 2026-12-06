@@ -1,0 +1,2640 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國小數學教材教法｜18 週課程教學平台</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC & Noto Serif TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#1E3A5F',
+              light: '#2B5082',
+              dark: '#132640',
+            },
+            ivory: '#F8FAFC',
+            amberwarm: {
+              DEFAULT: '#D97706',
+              light: '#FEF3C7',
+            },
+            emeraldaccent: {
+              DEFAULT: '#059669',
+              light: '#D1FAE5',
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #1E293B;
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .serif-title {
+      font-family: 'Noto Serif TC', serif;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    .tab-active {
+      border-bottom: 3px solid #D97706;
+      color: #1E3A5F;
+      font-weight: 700;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="bg-navy text-white shadow-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3.5 gap-3">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 shrink-0">
+            <i class="fa-solid fa-shapes text-xl"></i>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-bold tracking-wide serif-title">國小數學教材教法｜18 週教學平台</h1>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 font-medium">十二年國教修訂版</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+              <i class="fa-regular fa-clock mr-1 text-amber-400"></i>2 學分／每週 2 小時（共 18 週）　｜　<i class="fa-solid fa-chalkboard-user mr-1 text-emerald-400"></i>師資培育專業課程
+            </p>
+          </div>
+        </div>
+
+        <!-- Role Switcher -->
+        <div class="flex items-center justify-between md:justify-end gap-3 bg-navy-dark/80 px-3 py-2 rounded-xl border border-slate-700/80">
+          <span class="text-xs text-slate-300 font-medium hidden sm:inline">目前檢視視角：</span>
+          <div class="inline-flex rounded-lg bg-slate-800 p-1" role="group">
+            <button id="btn-role-student" onclick="switchRole('student')" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-md transition-all flex items-center gap-1.5 bg-amber-500 text-slate-950 shadow">
+              <i class="fa-solid fa-user-graduate"></i>學生視角
+            </button>
+            <button id="btn-role-teacher" onclick="switchRole('teacher')" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-md transition-all flex items-center gap-1.5 text-slate-300 hover:text-white">
+              <i class="fa-solid fa-user-tie"></i>教師／助教後台
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primary Navigation Tabs -->
+      <nav class="flex overflow-x-auto bg-white text-slate-600 rounded-t-xl px-2 sm:px-4 pt-1 border-b border-slate-200 -mx-4 sm:mx-0">
+        <button onclick="switchTab('overview')" id="nav-overview" class="nav-btn tab-active whitespace-nowrap px-4 py-3 text-sm sm:text-base flex items-center gap-2 transition-colors hover:text-navy">
+          <i class="fa-solid fa-compass text-amber-600"></i>1. 課程總覽與課綱
+        </button>
+        <button onclick="switchTab('curriculum')" id="nav-curriculum" class="nav-btn whitespace-nowrap px-4 py-3 text-sm sm:text-base flex items-center gap-2 transition-colors hover:text-navy">
+          <i class="fa-solid fa-layer-group text-emerald-600"></i>2. 18 週理論與實務進度
+        </button>
+        <button onclick="switchTab('assignments')" id="nav-assignments" class="nav-btn whitespace-nowrap px-4 py-3 text-sm sm:text-base flex items-center gap-2 transition-colors hover:text-navy">
+          <i class="fa-solid fa-up-right-from-square text-blue-600"></i>3. 作業規範與學校平台傳送門
+          <span id="badge-pending-count" class="text-xs bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded-full">9</span>
+        </button>
+        <button onclick="switchTab('interaction')" id="nav-interaction" class="nav-btn whitespace-nowrap px-4 py-3 text-sm sm:text-base flex items-center gap-2 transition-colors hover:text-navy">
+          <i class="fa-solid fa-comments text-purple-600"></i>4. 課室互動與討論區
+        </button>
+        <button onclick="switchTab('resources')" id="nav-resources" class="nav-btn whitespace-nowrap px-4 py-3 text-sm sm:text-base flex items-center gap-2 transition-colors hover:text-navy">
+          <i class="fa-solid fa-folder-open text-teal-600"></i>5. 參考資料與下載中心
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Role Context Banner -->
+  <div id="role-banner" class="bg-amber-50 border-b border-amber-200 text-amber-900 text-xs sm:text-sm py-2 px-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-circle-info text-amber-600"></i>
+        <span id="role-banner-text">您目前處於<strong>【師資生／學生視角】</strong>：可檢視每週雙軌教材、前往學校學習平台繳交作業、開啟雲端共用模板及參與迷思討論。</span>
+      </div>
+      <span class="hidden md:inline text-xs text-amber-700 font-medium">模式 A：靜態網站 ＋ 學校平台收件</span>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 1: 課程總覽與課綱 (Overview, Objectives, Structure & Rubrics)   -->
+    <!-- ===================================================================== -->
+    <section id="tab-overview" class="tab-content fade-in space-y-8">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-3 max-w-3xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-navy/10 text-navy">
+              <i class="fa-solid fa-book-open"></i> 課程簡介與核心宗旨
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-navy serif-title">從十二年國教課綱理解走向國小數學課室實踐</h2>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              本課程旨在培養師資生具備十二年國民基本教育國小數學領域之<strong>教材分析、教學設計、教具操作與課室實踐能力</strong>。全學期緊扣 N（數與量）、S（空間與形狀）、R（關係）、D（資料與不確定性）四大領域九大教學主軸，透過「第 1 小時教材理論分析、第 2 小時教具實作與活動設計」的雙軌節奏，破除算則記憶與關鍵字解題迷思。
+            </p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 shrink-0">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center">
+              <div class="text-2xl font-black text-navy">18 週</div>
+              <div class="text-xs text-slate-500 font-medium mt-0.5">三階段完整推進</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center">
+              <div class="text-2xl font-black text-amber-600">9 主軸</div>
+              <div class="text-xs text-slate-500 font-medium mt-0.5">依條目權重配置</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center">
+              <div class="text-2xl font-black text-emerald-600">2 小時</div>
+              <div class="text-xs text-slate-500 font-medium mt-0.5">理論＋實作雙軌</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center">
+              <div class="text-2xl font-black text-blue-600">W9 / W17</div>
+              <div class="text-xs text-slate-500 font-medium mt-0.5">工作坊與實戰試教</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 Core Course Objectives -->
+        <div class="mt-8 pt-6 border-t border-slate-100">
+          <h3 class="text-lg font-bold text-navy serif-title mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-bullseye text-amber-600"></i> 壹、五大核心課程目標
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-3.5">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-navy/40 transition-all">
+              <div class="w-8 h-8 rounded-lg bg-navy text-white font-bold text-sm flex items-center justify-center mb-2.5">一</div>
+              <h4 class="font-bold text-navy text-sm mb-1">掌握課綱脈絡</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">理解核心素養、學習表現與學習內容三層結構與雙向對應，拆解各年級概念階梯。</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-navy/40 transition-all">
+              <div class="w-8 h-8 rounded-lg bg-navy text-white font-bold text-sm flex items-center justify-center mb-2.5">二</div>
+              <h4 class="font-bold text-navy text-sm mb-1">診斷迷思概念</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">運用皮亞傑、布魯納、建構主義與范希爾幾何思考層次，辨識學童迷思並設計診斷題。</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-navy/40 transition-all">
+              <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white font-bold text-sm flex items-center justify-center mb-2.5">三</div>
+              <h4 class="font-bold text-navy text-sm mb-1">善用多元表徵</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">靈活操作定位板、百格板、分數板及 GeoGebra、因材網，促進具體－圖像－符號轉換。</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-navy/40 transition-all">
+              <div class="w-8 h-8 rounded-lg bg-amber-600 text-white font-bold text-sm flex items-center justify-center mb-2.5">四</div>
+              <h4 class="font-bold text-navy text-sm mb-1">設計素養教案</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">結合生活情境與數學本質，撰寫目標與評量一致的教案，避免關鍵字解題陷阱。</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-navy/40 transition-all">
+              <div class="w-8 h-8 rounded-lg bg-blue-600 text-white font-bold text-sm flex items-center justify-center mb-2.5">五</div>
+              <h4 class="font-bold text-navy text-sm mb-1">實踐教學省思</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">透過微型試教、同儕觀課與實錄省思，展現精確數學語言、提問鷹架與應變能力。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Three-Stage Architecture & Weekly Rhythm -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+          <h3 class="text-lg font-bold text-navy serif-title mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-diagram-project text-emerald-600"></i> 貳、三階段課程架構與專業成長閉環
+          </h3>
+          <div class="space-y-3.5">
+            <div class="flex items-start gap-4 p-4 rounded-xl bg-blue-50/70 border border-blue-200/80">
+              <span class="px-2.5 py-1 rounded-lg bg-navy text-white text-xs font-bold shrink-0 mt-0.5">第 1–2 週</span>
+              <div>
+                <h4 class="font-bold text-navy text-sm sm:text-base">階段一：課綱架構與學習理論奠基</h4>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">解讀十二年國教編碼規則，建立皮亞傑認知發展、布魯納 CPA 表徵理論與數位教具基礎。</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4 p-4 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-700 text-white text-xs font-bold shrink-0 mt-0.5">第 3–16 週</span>
+              <div>
+                <h4 class="font-bold text-navy text-sm sm:text-base">階段二：依課綱 9 條主軸深耕（第 9 週教案工作坊）</h4>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">依條目權重分配：<strong>四則運算、分數、量與實測、幾何各 2 週</strong>，其餘主軸各 1 週。第 9 週以「教案寫作與同儕互評工作坊」取代期中考。</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4 p-4 rounded-xl bg-amber-50/70 border border-amber-200/80">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-600 text-white text-xs font-bold shrink-0 mt-0.5">第 17–18 週</span>
+              <div>
+                <h4 class="font-bold text-navy text-sm sm:text-base">階段三：微型試教實戰與九大主軸總結</h4>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">形成「教案設計 → 同儕互評 → 修正定稿 → 12–15 分鐘現場試教 → 深度省思檔案」完整閉環。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-navy serif-title mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-chart-pie text-amber-600"></i> 參、多元評量配分結構（100%）
+            </h3>
+            <div class="space-y-3">
+              <div>
+                <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1">
+                  <span class="text-slate-700">1. 課堂實作與參與（W1–16）</span>
+                  <span class="text-navy font-bold">15%</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2.5">
+                  <div class="bg-slate-600 h-2.5 rounded-full" style="width: 15%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1">
+                  <span class="text-slate-700">2. 每週單元作業（W1–16）</span>
+                  <span class="text-navy font-bold">15%</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2.5">
+                  <div class="bg-blue-600 h-2.5 rounded-full" style="width: 15%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1">
+                  <span class="text-slate-700">3. 期中素養導向教案（W8–9）</span>
+                  <span class="text-navy font-bold">20%</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2.5">
+                  <div class="bg-emerald-600 h-2.5 rounded-full" style="width: 20%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1">
+                  <span class="text-slate-700">4. 微型試教與同儕互評（W17–18）</span>
+                  <span class="text-amber-700 font-bold">30%</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2.5">
+                  <div class="bg-amber-500 h-2.5 rounded-full" style="width: 30%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1">
+                  <span class="text-slate-700">5. 期末完整教學檔案（W18）</span>
+                  <span class="text-navy font-bold">20%</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2.5">
+                  <div class="bg-navy h-2.5 rounded-full" style="width: 20%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-5 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
+            <i class="fa-solid fa-lightbulb text-amber-500 mr-1.5"></i>
+            <strong>每週 2 小時固定節奏：</strong>第 1 小時【教材分析與理論】、第 2 小時【教法實作與活動】。
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Rubrics Viewer -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+          <div>
+            <h3 class="text-lg font-bold text-navy serif-title flex items-center gap-2">
+              <i class="fa-solid fa-scale-balanced text-navy"></i> 肆、核心作業標準化評分規準（Rubrics）
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">點擊切換檢視「期中素養教案」與「微型試教及期末檔案」三等第評分指標</p>
+          </div>
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 self-start">
+            <button id="rubric-btn-midterm" onclick="switchRubric('midterm')" class="px-4 py-2 text-xs sm:text-sm font-bold rounded-lg bg-navy text-white shadow-xs transition-all">
+              一、期中素養教案規準 (20%)
+            </button>
+            <button id="rubric-btn-final" onclick="switchRubric('final')" class="px-4 py-2 text-xs sm:text-sm font-bold rounded-lg text-slate-600 hover:text-navy transition-all">
+              二、試教與期末檔案規準 (50%)
+            </button>
+          </div>
+        </div>
+
+        <div id="rubric-table-container" class="overflow-x-auto rounded-xl border border-slate-200"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 2: 18 週理論與實務雙軌進度 (Dual-Track Curriculum Explorer)       -->
+    <!-- ===================================================================== -->
+    <section id="tab-curriculum" class="tab-content hidden fade-in space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold text-slate-500 mr-1">階段篩選：</span>
+            <button onclick="filterWeeks('all')" id="filter-all" class="stage-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy text-white shadow-xs transition-all">
+              全部 18 週
+            </button>
+            <button onclick="filterWeeks('stage1')" id="filter-stage1" class="stage-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+              第一階段：基礎奠基 (W1–2)
+            </button>
+            <button onclick="filterWeeks('stage2')" id="filter-stage2" class="stage-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+              第二階段：九大主軸與工作坊 (W3–16)
+            </button>
+            <button onclick="filterWeeks('stage3')" id="filter-stage3" class="stage-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+              第三階段：微型試教 (W17–18)
+            </button>
+          </div>
+
+          <div class="relative w-full lg:w-80">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+            <input type="text" id="curriculum-search" oninput="searchCurriculum()" placeholder="搜尋主題、課綱編碼 (如 N-4-5、分數)..." class="w-full pl-10 pr-8 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy focus:bg-white transition-all" />
+            <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs">
+              <i class="fa-solid fa-circle-xmark"></i>
+            </button>
+          </div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+          <span><i class="fa-solid fa-hand-pointer text-amber-600 mr-1"></i>點擊任一週次卡片可展開<strong>「第 1 小時教材分析」</strong>與<strong>「第 2 小時教法實作」</strong>雙軌對照內容</span>
+          <span id="week-count-indicator" class="font-bold text-navy">顯示 18 / 18 週</span>
+        </div>
+      </div>
+
+      <div id="weeks-list-container" class="space-y-3.5"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 3: 作業規範與學校平台傳送門 (Mode A: LMS Redirect & Self-Check)   -->
+    <!-- ===================================================================== -->
+    <section id="tab-assignments" class="tab-content hidden fade-in space-y-6">
+      <div class="bg-gradient-to-r from-navy via-navy-light to-slate-800 text-white rounded-2xl shadow-md p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="space-y-2.5 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 bg-emerald-500 text-slate-950 text-xs font-black rounded-lg tracking-wide">
+                <i class="fa-solid fa-building-columns mr-1.5"></i>模式 A：學校平台統一收件與計分
+              </span>
+              <span class="text-xs text-slate-300 bg-white/10 px-2.5 py-1 rounded-lg" id="lms-platform-badge">
+                Moodle / TronClass / Google Classroom
+              </span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold serif-title tracking-wide" id="lms-portal-title">
+              貴校數位學習平台（LMS）作業繳交與成績查詢專區
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed" id="lms-portal-desc">
+              本課程所有正式作業檔案（含每週單元任務、期中素養教案與期末完整教學檔案）均統一上傳至學校數位學習平台進行收件、防抄襲比對與 Rubrics 正式計分。
+            </p>
+            <div class="text-xs text-amber-300 font-mono truncate max-w-xl pt-1" id="lms-portal-url-display">
+              <i class="fa-solid fa-link mr-1.5"></i><span>https://classroom.google.com/c/elementary-math-pedagogy</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+            <button onclick="openLmsPortal()" class="px-5 py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>前往學校平台繳交作業
+            </button>
+            <button id="btn-edit-lms-portal" onclick="openLmsConfigModal()" class="hidden px-4 py-2.5 bg-white/15 hover:bg-white/25 text-white border border-white/30 font-bold text-xs sm:text-sm rounded-xl transition-all flex items-center justify-center gap-2">
+              <i class="fa-solid fa-gear"></i>設定學校平台課程網址
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+          <div class="text-xs font-bold text-slate-500">全學期應繳作業總數</div>
+          <div class="text-2xl font-black text-navy mt-1">9 項任務</div>
+          <div class="text-xs text-slate-400 mt-1">含平常作業 15% ＋ 期中 20% ＋ 期末 50%</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+          <div class="text-xs font-bold text-slate-500">個人自主檢核已完成</div>
+          <div class="text-2xl font-black text-emerald-600 mt-1" id="kpi-value-2">0 / 9 項</div>
+          <div class="text-xs text-emerald-700 mt-1">勾選下方卡片可記錄您的繳交進度</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+          <div class="text-xs font-bold text-slate-500">尚未完成／待上傳</div>
+          <div class="text-2xl font-black text-amber-600 mt-1" id="kpi-value-3">9 項</div>
+          <div class="text-xs text-amber-700 mt-1" id="kpi-sub-3">請依期限上傳至學校學習平台</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+          <div class="text-xs font-bold text-slate-500">檔案格式與命名規範</div>
+          <div class="text-lg font-black text-blue-700 mt-1.5">.pdf / .docx / .ggb</div>
+          <div class="text-xs text-blue-700 mt-1">命名：週次_主題_學號姓名</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-navy serif-title">全學期 9 項作業規範與個人進度檢核表</h3>
+              <p class="text-xs text-slate-500 mt-0.5">勾選「我已在學校平台繳交」可於本機瀏覽器紀錄個人完成進度（含 W6 分數試行作業）。</p>
+            </div>
+            <button onclick="switchTab('overview')" class="text-xs font-bold text-navy bg-slate-200/70 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors">
+              <i class="fa-solid fa-scale-balanced mr-1 text-amber-600"></i>對照 Rubrics 評分規準
+            </button>
+          </div>
+          <div id="student-assignment-list" class="space-y-3.5"></div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sticky top-24 space-y-5">
+            <div>
+              <span class="px-2.5 py-1 bg-blue-100 text-blue-800 text-xs font-bold rounded-lg">快速繳交導引</span>
+              <h3 class="text-lg font-bold text-navy serif-title mt-2 flex items-center gap-2">
+                <i class="fa-solid fa-paper-plane text-amber-600"></i> 前往學校平台提交作業
+              </h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                請先確認已從「下載中心」取得最新共用範本，完稿後點擊下方按鈕開啟貴校數位學習平台作業區進行上傳。
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+              <div class="text-xs font-bold text-slate-500">目前檢視作業項目：</div>
+              <select id="submit-assignment-select" onchange="onSelectAssignmentChange()" class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy font-bold text-navy"></select>
+              <div id="selected-assignment-detail" class="text-xs text-slate-600 leading-relaxed pt-1"></div>
+            </div>
+
+            <div class="space-y-2.5">
+              <button onclick="openSelectedAssignmentInLms()" class="w-full py-3.5 bg-navy hover:bg-navy-light text-white font-bold text-sm rounded-xl shadow transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> 開啟學校平台繳交此作業
+              </button>
+              <button onclick="switchTab('resources')" class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm rounded-xl transition-all flex items-center justify-center gap-2">
+                <i class="fa-brands fa-google-drive text-blue-600"></i> 前往雲端硬碟下載教案／互評表範本
+              </button>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-600">
+              <div class="font-bold text-navy"><i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i>繳交前自我檢查三步驟：</div>
+              <ul class="list-disc pl-5 space-y-1 text-slate-600">
+                <li><strong>檔名格式：</strong>請統一命名為 <code class="bg-slate-100 px-1.5 py-0.5 rounded text-navy font-semibold">W06_分數概念設計_學號姓名.pdf</code>。</li>
+                <li><strong>課綱編碼：</strong>確認已正確列出核心素養、學習表現與學習內容編碼。</li>
+                <li><strong>評分規準：</strong>教案與試教檔案請先對照第一分頁之 Rubrics「優良」等第檢核。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 4: 課室互動與討論區 (Forum + Classroom Live Toolkit)            -->
+    <!-- ===================================================================== -->
+    <section id="tab-interaction" class="tab-content hidden fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left 7 Cols: Misconception & Pedagogy Discussion Wall -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+            <h3 class="text-base sm:text-lg font-bold text-navy serif-title mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-comment-dots text-purple-600"></i> 全學期迷思概念診斷與教法討論牆
+            </h3>
+            <form onsubmit="addForumPost(event)" class="space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <select id="post-week-tag" class="px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl font-medium text-navy">
+                  <option value="W6-7 分數概念與運算" selected>W6–7 分數概念與運算</option>
+                  <option value="W1-2 課綱與理論">W1–2 課綱與理論</option>
+                  <option value="W3 整數與位值">W3 整數與位值</option>
+                  <option value="W4-5 四則運算">W4–5 四則運算</option>
+                  <option value="W8 小數迷思">W8 小數迷思</option>
+                  <option value="W9 教案工作坊">W9 教案工作坊</option>
+                  <option value="W10-11 量與實測">W10–11 量與實測</option>
+                  <option value="W12-13 幾何思考">W12–13 幾何思考</option>
+                  <option value="W14-16 比、代數與統計">W14–16 比、代數與統計</option>
+                  <option value="W17-18 微型試教">W17–18 微型試教</option>
+                </select>
+                <input type="text" id="post-title" required placeholder="討論主題（例：如何解釋 5時15分 - 2時40分 借位？）" class="sm:col-span-2 px-3.5 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy" />
+              </div>
+              <textarea id="post-content" rows="2" required placeholder="分享您在教材分析時發現的學童迷思、教具操作疑問，或貼上您的微格教學點子..." class="w-full px-3.5 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy"></textarea>
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-slate-400">已收錄全學期九大主軸經典討論題與同儕互評紀錄</span>
+                <button type="submit" class="px-4 py-2 bg-navy hover:bg-navy-light text-white text-xs sm:text-sm font-bold rounded-xl shadow-xs transition-all flex items-center gap-1.5">
+                  <i class="fa-solid fa-paper-plane"></i>張貼討論
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="filterForum('all')" id="forum-filter-all" class="forum-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-navy text-white">全部討論</button>
+              <button onclick="filterForum('featured')" id="forum-filter-featured" class="forum-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50">
+                <i class="fa-solid fa-star text-amber-500 mr-1"></i>教師精選與置頂題
+              </button>
+            </div>
+            <span class="text-xs text-slate-500" id="forum-post-count">共 6 則討論</span>
+          </div>
+
+          <div id="forum-posts-container" class="space-y-4"></div>
+        </div>
+
+        <!-- Right 5 Cols: University Classroom Live Toolkit -->
+        <div class="lg:col-span-5 space-y-5">
+          <!-- Tool 1: Live Misconception Poll (Full Semester 7 Questions) -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 bg-purple-100 text-purple-800 text-xs font-bold rounded-lg">
+                <i class="fa-solid fa-square-poll-vertical mr-1"></i>全學期即時迷思投票 (7 題組)
+              </span>
+              <select id="poll-selector" onchange="changePollQuestion()" class="text-xs border border-slate-200 rounded-lg px-2 py-1 bg-slate-50 font-medium text-navy max-w-[230px]">
+                <option value="0" selected>W6 分數：離散量（1/3 盒糖果）</option>
+                <option value="1">W4 加減：比較型基準量未知</option>
+                <option value="2">W5 除法：餘數大於除數（26 ÷ 4）</option>
+                <option value="3">W8 小數：整數長度迷思（0.25 > 0.3）</option>
+                <option value="4">W12 幾何：斜放正方形（范希爾層次）</option>
+                <option value="5">W14 比例：加法思維干擾調配問題</option>
+                <option value="6">W15 代數：等號意義（8 + 4 = □ + 5）</option>
+              </select>
+            </div>
+            <h4 id="poll-question-text" class="font-bold text-sm sm:text-base text-navy mb-3 leading-snug">
+              【W6 分數試行】一盒巧克力有 12 顆，小美吃了 1/3 盒，學童卻回答「1/4 盒」。請問學童最可能卡在哪個認知關卡？
+            </h4>
+            <div id="poll-options-container" class="space-y-2.5"></div>
+            <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+              <span id="poll-total-votes">目前總投票數：34 票</span>
+              <button onclick="resetPollVotes()" class="text-slate-400 hover:text-navy underline">重置本題票數</button>
+            </div>
+          </div>
+
+          <!-- Tool 2: W13 Micro-teaching Draw & W17-18 Timer -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-5">
+            <div>
+              <span class="px-2.5 py-1 bg-amber-100 text-amber-800 text-xs font-bold rounded-lg">
+                <i class="fa-solid fa-stopwatch mr-1"></i>W17–18 微型試教控時器
+              </span>
+              <div class="mt-3 bg-slate-900 text-white rounded-2xl p-4 text-center">
+                <div class="text-xs text-slate-400 mb-1" id="timer-mode-label">試教演示模式（建議 12–15 分鐘）</div>
+                <div id="timer-display" class="text-4xl sm:text-5xl font-black tracking-wider font-mono text-amber-400 my-2">15:00</div>
+                <div class="flex flex-wrap justify-center gap-2 mt-3">
+                  <button onclick="startTimer()" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-lg transition-all">
+                    <i class="fa-solid fa-play mr-1"></i>開始
+                  </button>
+                  <button onclick="pauseTimer()" class="px-3.5 py-1.5 bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold rounded-lg transition-all">
+                    <i class="fa-solid fa-pause mr-1"></i>暫停
+                  </button>
+                  <button onclick="setTimerPreset(15, '試教演示模式（15 分鐘）')" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-xs font-semibold rounded-lg">
+                    15分試教
+                  </button>
+                  <button onclick="setTimerPreset(5, '同儕與教師回饋（5 分鐘）')" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-xs font-semibold rounded-lg">
+                    5分回饋
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-navy"><i class="fa-solid fa-shuffle text-emerald-600 mr-1.5"></i>W13 試教順序隨機抽籤器</span>
+                <button onclick="drawGroupOrder()" class="px-3 py-1 bg-navy hover:bg-navy-light text-white text-xs font-bold rounded-lg transition-all">
+                  立即抽籤排定順序
+                </button>
+              </div>
+              <div id="group-draw-result" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
+                點擊右上角按鈕，可為課堂 8 組師資生隨機產生 W17（第 1–4 順位）與 W18（第 5–8 順位）試教發表順序。
+              </div>
+            </div>
+          </div>
+
+          <!-- Tool 3: Quick Curriculum Code Lookup -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+            <span class="px-2.5 py-1 bg-blue-100 text-blue-800 text-xs font-bold rounded-lg">
+              <i class="fa-solid fa-magnifying-glass-chart mr-1"></i>課綱編碼速查器（W1 課綱尋寶）
+            </span>
+            <div class="mt-3 flex gap-2">
+              <input type="text" id="code-lookup-input" placeholder="輸入編碼如 N-3-9、N-5-10、R-6-1" class="flex-grow px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl uppercase focus:outline-none focus:ring-2 focus:ring-navy" />
+              <button onclick="lookupCurriculumCode()" class="px-4 py-2 bg-navy text-white text-xs sm:text-sm font-bold rounded-xl hover:bg-navy-light shrink-0">
+                查詢
+              </button>
+            </div>
+            <div class="mt-2 flex flex-wrap gap-1.5">
+              <button onclick="quickLookup('N-3-9')" class="text-[11px] px-2 py-0.5 bg-slate-100 hover:bg-slate-200 rounded text-slate-600">N-3-9</button>
+              <button onclick="quickLookup('N-5-10')" class="text-[11px] px-2 py-0.5 bg-slate-100 hover:bg-slate-200 rounded text-slate-600">N-5-10</button>
+              <button onclick="quickLookup('S-6-3')" class="text-[11px] px-2 py-0.5 bg-slate-100 hover:bg-slate-200 rounded text-slate-600">S-6-3</button>
+              <button onclick="quickLookup('R-6-1')" class="text-[11px] px-2 py-0.5 bg-slate-100 hover:bg-slate-200 rounded text-slate-600">R-6-1</button>
+              <button onclick="quickLookup('D-6-2')" class="text-[11px] px-2 py-0.5 bg-slate-100 hover:bg-slate-200 rounded text-slate-600">D-6-2</button>
+            </div>
+            <div id="code-lookup-result" class="mt-3 p-3 rounded-xl bg-blue-50/60 border border-blue-100 text-xs text-slate-700 leading-relaxed">
+              輸入十二年國教國小數學學習內容編碼，即可顯示對應年級、主軸與教學重點說明。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 5: 參考資料與下載中心 (Cloud Drive Link Mode)                  -->
+    <!-- ===================================================================== -->
+    <section id="tab-resources" class="tab-content hidden fade-in space-y-6">
+      <div class="bg-gradient-to-r from-navy via-navy-light to-slate-800 text-white rounded-2xl shadow-md p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="space-y-2.5 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 bg-amber-500 text-slate-950 text-xs font-black rounded-lg tracking-wide">
+                <i class="fa-brands fa-google-drive mr-1.5"></i>雲端硬碟連結模式
+              </span>
+              <span class="text-xs text-slate-300 bg-white/10 px-2.5 py-1 rounded-lg">免登入即可瀏覽或建立副本編輯</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold serif-title tracking-wide" id="master-folder-title">
+              全學期課程雲端硬碟總資料夾（Google Drive / OneDrive）
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed" id="master-folder-desc">
+              彙整本學期 18 週教材分析簡報、三大版本教科書對照表、官方領綱 PDF 及歷屆優良教案範例。點擊右側按鈕即可前往雲端資料夾檢視或下載最新檔案。
+            </p>
+            <div class="text-xs text-amber-300 font-mono truncate max-w-xl pt-1" id="master-folder-url-display">
+              <i class="fa-solid fa-link mr-1.5"></i><span>https://drive.google.com/drive/folders/115-elementary-math-pedagogy-shared</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+            <button onclick="openMasterCloudFolder()" class="px-5 py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>前往雲端總資料夾
+            </button>
+            <button id="btn-edit-master-folder" onclick="openMasterFolderModal()" class="hidden px-4 py-2.5 bg-white/15 hover:bg-white/25 text-white border border-white/30 font-bold text-xs sm:text-sm rounded-xl transition-all flex items-center justify-center gap-2">
+              <i class="fa-solid fa-gear"></i>設定總資料夾連結
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-blue-50/80 border border-blue-200 rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-start gap-3 text-xs sm:text-sm text-blue-950">
+          <i class="fa-solid fa-shield-halved text-blue-600 text-lg mt-0.5 shrink-0"></i>
+          <div>
+            <span class="font-bold">雲端共享權限與編輯小提醒：</span>
+            <span class="text-blue-800">請確認雲端硬碟已開啟<strong>「知道連結的任何人均可檢視」</strong>；學員開啟共用模板（如教案格式、互評表）後，請點選左上角<strong>「檔案 → 建立副本」</strong>或<strong>「下載 (.docx)」</strong>即可開始編輯。</span>
+          </div>
+        </div>
+
+        <div id="teacher-cloud-backup-bar" class="hidden flex flex-wrap items-center gap-2 shrink-0">
+          <button onclick="exportCloudConfigJson()" class="px-3.5 py-2 bg-navy hover:bg-navy-light text-white text-xs font-bold rounded-xl shadow-xs transition-all flex items-center gap-1.5">
+            <i class="fa-solid fa-file-export"></i>匯出連結設定 (JSON)
+          </button>
+          <label class="px-3.5 py-2 bg-white hover:bg-slate-100 text-navy border border-slate-300 text-xs font-bold rounded-xl cursor-pointer transition-all flex items-center gap-1.5">
+            <i class="fa-solid fa-file-import"></i>匯入設定檔
+            <input type="file" accept=".json" onchange="importCloudConfigJson(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-navy serif-title flex items-center gap-2">
+              <i class="fa-solid fa-cloud-arrow-down text-teal-600"></i> 全學期共用模板與核心參考資源（雲端連結）
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">點擊「開啟雲端連結」直接前往 Google Drive 檢視下載；前四項核心模板亦提供線上結構預覽。</p>
+          </div>
+          <button id="btn-add-cloud-card" onclick="openCloudCardModal()" class="hidden px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold rounded-xl shadow-xs transition-all flex items-center gap-2 self-start sm:self-auto">
+            <i class="fa-solid fa-plus"></i>新增雲端資源卡片
+          </button>
+        </div>
+
+        <div id="cloud-resources-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modals -->
+  <div id="lms-config-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
+      <div class="bg-navy text-white px-6 py-4 flex items-center justify-between">
+        <h3 class="font-bold text-base sm:text-lg serif-title"><i class="fa-solid fa-building-columns mr-2 text-amber-400"></i>設定學校數位學習平台（LMS）連結</h3>
+        <button onclick="closeLmsConfigModal()" class="text-slate-300 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="saveLmsConfig(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">學校平台名稱</label>
+          <select id="input-lms-platform" class="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl font-semibold">
+            <option value="Moodle 數位學習平台">Moodle 數位學習平台</option>
+            <option value="TronClass 暢課平台">TronClass 暢課平台</option>
+            <option value="Google Classroom">Google Classroom</option>
+            <option value="Microsoft Teams 課程專區">Microsoft Teams 課程專區</option>
+            <option value="本校 iClass / 網路學園">本校 iClass / 網路學園</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">平台專區顯示標題 <span class="text-red-500">*</span></label>
+          <input type="text" id="input-lms-title" required class="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">課程作業區完整網址 (URL) <span class="text-red-500">*</span></label>
+          <input type="url" id="input-lms-url" required placeholder="https://moodle.your-univ.edu.tw/course/view.php?id=..." class="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">作業繳交補充說明</label>
+          <textarea id="input-lms-desc" rows="2" class="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeLmsConfigModal()" class="px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl">取消</button>
+          <button type="submit" class="px-5 py-2 text-xs font-bold bg-navy hover:bg-navy-light text-white rounded-xl shadow">儲存學校平台設定</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="master-folder-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
+      <div class="bg-navy text-white px-6 py-4 flex items-center justify-between">
+        <h3 class="font-bold text-base sm:text-lg serif-title"><i class="fa-brands fa-google-drive mr-2 text-amber-400"></i>設定全學期課程雲端硬碟總資料夾</h3>
+        <button onclick="closeMasterFolderModal()" class="text-slate-300 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="saveMasterFolderConfig(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">總資料夾顯示標題 <span class="text-red-500">*</span></label>
+          <input type="text" id="input-master-title" required class="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Google Drive / OneDrive 共享資料夾網址 <span class="text-red-500">*</span></label>
+          <input type="url" id="input-master-url" required placeholder="https://drive.google.com/drive/folders/..." class="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">資料夾內容說明</label>
+          <textarea id="input-master-desc" rows="2" class="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeMasterFolderModal()" class="px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl">取消</button>
+          <button type="submit" class="px-5 py-2 text-xs font-bold bg-navy hover:bg-navy-light text-white rounded-xl shadow">儲存總資料夾連結</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="cloud-card-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
+      <div class="bg-navy text-white px-6 py-4 flex items-center justify-between">
+        <h3 class="font-bold text-base sm:text-lg serif-title" id="cloud-card-modal-heading">編輯雲端硬碟資源連結</h3>
+        <button onclick="closeCloudCardModal()" class="text-slate-300 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="saveCloudCardConfig(event)" class="p-6 space-y-4">
+        <input type="hidden" id="edit-card-id" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">雲端平台標籤</label>
+            <select id="edit-card-platform" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-xl font-semibold">
+              <option value="Google Drive">Google Drive</option>
+              <option value="雲端文件 (Docs)">雲端文件 (Docs)</option>
+              <option value="OneDrive 雲端">OneDrive 雲端</option>
+              <option value="官方課綱資源">官方課綱資源</option>
+              <option value="數位互動教具">數位互動教具</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">最後更新日期</label>
+            <input type="text" id="edit-card-updated" placeholder="2026/12/06" class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-xl" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">資源文件標題 <span class="text-red-500">*</span></label>
+          <input type="text" id="edit-card-title" required class="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">雲端硬碟共享連結 (URL) <span class="text-red-500">*</span></label>
+          <input type="url" id="edit-card-url" required placeholder="https://drive.google.com/file/d/..." class="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">資源說明與適用週次</label>
+          <textarea id="edit-card-desc" rows="2" required class="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeCloudCardModal()" class="px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl">取消</button>
+          <button type="submit" class="px-5 py-2 text-xs font-bold bg-navy hover:bg-navy-light text-white rounded-xl shadow">儲存雲端連結設定</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="template-preview-modal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full shadow-2xl border border-slate-200 overflow-hidden fade-in flex flex-col max-h-[90vh]">
+      <div class="bg-navy text-white px-6 py-4 flex items-center justify-between shrink-0">
+        <div>
+          <span class="text-xs px-2 py-0.5 bg-amber-500/20 text-amber-300 border border-amber-400/30 rounded font-medium">範本結構線上預覽</span>
+          <h3 class="font-bold text-lg serif-title mt-1" id="preview-modal-title">模板標題</h3>
+        </div>
+        <button onclick="closeTemplatePreview()" class="text-slate-300 hover:text-white text-xl p-1">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-8 bg-slate-100 overflow-y-auto flex-grow">
+        <div id="preview-modal-body" class="bg-white max-w-3xl mx-auto p-6 sm:p-10 rounded-xl shadow-sm border border-slate-200 text-slate-800 text-sm leading-relaxed"></div>
+      </div>
+
+      <div class="bg-white px-6 py-3.5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <span class="text-xs text-slate-500"><i class="fa-brands fa-google-drive text-blue-600 mr-1"></i>完整可編輯原檔請由雲端硬碟連結開啟或建立副本</span>
+        <div class="flex items-center gap-2.5">
+          <button onclick="closeTemplatePreview()" class="px-4 py-2 text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">關閉預覽</button>
+          <button id="preview-modal-open-cloud-btn" class="px-5 py-2 text-xs sm:text-sm font-bold bg-navy hover:bg-navy-light text-white rounded-xl shadow flex items-center gap-2">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>前往雲端開啟此範本
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4">
+      <p class="font-semibold text-navy">國小數學教材教法｜18 週課程教學平台（十二年國教修訂版）</p>
+      <p class="mt-1">涵蓋九大教學主軸、教材分析與教法實作雙軌課程、Rubrics 規準評閱與課室即時互動工具</p>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. 18-WEEK CURRICULUM DATA (Dual-Track: Theory + Practice)
+    // =========================================================================
+    const curriculumData = [
+      {
+        week: 1,
+        stage: 'stage1',
+        stageLabel: '第一階段：基礎奠基',
+        title: '課程導論：十二年國教數學課綱',
+        codes: '核心素養數-E-A1–C3、學習表現與學習內容編碼',
+        objective: '說出課綱三層結構，能依編碼查找條目並理解縱向發展',
+        hour1Theory: '解析十二年國教數學領綱「核心素養—學習表現—學習內容」三層架構，拆解編碼規則（如 N-3-9 代表數與量、三年級、第 9 條）與跨年級學習階梯。',
+        hour2Practice: '進行「課綱尋寶」分組任務：抽籤一個國小數學課本單元，反查對應之學習內容與學習表現編碼，並繪製前後年級概念銜接樹。',
+        tools: ['十二年國教數學領綱手冊', '各版本教科書目錄'],
+        assignmentId: 'w1',
+        assignmentText: '選一個年級，列出該年級全部學習內容（小組課堂啟動、課後彙整）',
+        isMilestone: false
+      },
+      {
+        week: 2,
+        stage: 'stage1',
+        stageLabel: '第一階段：基礎奠基',
+        title: '數學學習理論與教學表徵',
+        codes: '全主軸（含數位表徵工具導覽）',
+        objective: '說明皮亞傑、布魯納（具體–圖像–符號）、建構主義，並連結至實體與數位表徵轉換',
+        hour1Theory: '探討皮亞傑認知發展與保留概念、布魯納 CPA（Concrete-Pictorial-Abstract）三階段表徵轉換理論，以及社會建構主義在數學討論中的應用。',
+        hour2Practice: '觀看國小數學課室教學影片，辨識教師如何引導表徵轉換；分組體驗 Mathigon Polypad 虛擬操作教具與 GeoGebra 基礎功能。',
+        tools: ['Mathigon Polypad', 'GeoGebra 基礎畫板', '課室教學影片'],
+        assignmentId: 'w2',
+        assignmentText: '閱讀報告：一篇數學學習理論文獻摘要與教學啟示',
+        isMilestone: false
+      },
+      {
+        week: 3,
+        stage: 'stage2',
+        stageLabel: '第二階段：九大主軸',
+        title: '整數與位值',
+        codes: 'N-1-1、N-2-1、N-3-1、N-4-1、N-5-1',
+        objective: '分析位值概念從百到億的發展，辨識讀寫數與零的佔位迷思',
+        hour1Theory: '比較「數字（Digit）」、「位名（Place）」與「位值（Value）」的差異，分析一億以內大數四位一節的結構與中間有零的讀寫難點。',
+        hour2Practice: '操作定位板、百格板與十進位積木；分組診斷學童將「三千零五寫成 30005」及「誤認千位 8 是百位 8 的 2 倍」之作答樣本。',
+        tools: ['定位板', '百格板與古氏積木', '虛擬十進位方塊'],
+        assignmentId: 'w3',
+        assignmentText: '設計 3 題診斷學童位值迷思的概念題（含選項誘答分析）',
+        isMilestone: false
+      },
+      {
+        week: 4,
+        stage: 'stage2',
+        stageLabel: '第二階段：九大主軸',
+        title: '四則運算（一）：加減',
+        codes: 'N-1-2、N-1-3、N-2-2、N-2-3、R-2-4',
+        objective: '分類加減問題題型（添加、拿走、合併、比較），理解加減互逆關係',
+        hour1Theory: '解析加減法四大語意結構（改變型：添加／拿走、合併型、比較型）與未知數位置（起始量、改變量、結果量）對學童解題難度的影響。',
+        hour2Practice: '將教科書應用題依語意題型分類；剖析「看到『一共』就用加、看到『多』就用加」之關鍵字解題弊病，練習畫線段圖表徵比較型問題。',
+        tools: ['花片與雙色計數器', '線段圖結構卡'],
+        assignmentId: null,
+        assignmentText: '改寫一道應用題，使其未知數位置不同（起始量／改變量／結果量）',
+        isMilestone: false
+      },
+      {
+        week: 5,
+        stage: 'stage2',
+        stageLabel: '第二階段：九大主軸',
+        title: '四則運算（二）：乘除與運算性質',
+        codes: 'N-2-6、N-2-7、N-2-9、N-3-4、N-3-6、N-3-7、N-4-2、R-3-1',
+        objective: '區分等分除與包含除，理解乘除互逆，並能以具體表徵說明兩步驟併式與運算性質',
+        hour1Theory: '比較乘法「單位量 × 單位數」結構與除法「等分除（求單位量）」vs.「包含除（求單位數）」，並解析交換律、結合律與分配律之概念發展。',
+        hour2Practice: '以具體物分裝演示兩種除法；分析各版本九九乘法引入順序差異，並以矩形面積分割圖像具體說明乘法分配律。',
+        tools: ['分裝盤與花片', '矩形面積點陣圖'],
+        assignmentId: null,
+        assignmentText: '繪製國小四則運算概念發展圖',
+        isMilestone: false
+      },
+      {
+        week: 6,
+        stage: 'stage2',
+        stageLabel: '第二階段：九大主軸（試行重點單元）',
+        title: '分數（一）：意義與等值【試行單元】',
+        codes: 'N-2-10、N-3-9、N-4-5、N-4-6',
+        objective: '說明單位量、等分與等值分數，辨識「連續量 vs. 離散量」分數迷思',
+        hour1Theory: '剖析分數的多重意義（部分－全體、測量、商、比值），探討整體「1」從連續量（一張紙）擴展到離散量（一盒 12 顆糖）時的認知衝突。',
+        hour2Practice: '進行摺紙與分數板操作；分組分析「形狀不同但面積相等（等分不等形）」與離散量情境下混淆「1/3 盒」與「1 顆」之錯誤作答。',
+        tools: ['圓形與長條分數板', '色紙摺紙教具', 'Polypad 分數條'],
+        assignmentId: 'w6',
+        assignmentText: '【試行作業】設計一個分數概念建立之 10 分鐘微格教學活動與迷思診斷題',
+        isMilestone: true
+      },
+      {
+        week: 7,
+        stage: 'stage2',
+        stageLabel: '第二階段：九大主軸（試行重點單元）',
+        title: '分數（二）：運算【試行單元】',
+        codes: 'N-5-4 至 N-5-7、N-6-3',
+        objective: '說明異分母加減、分數乘除的概念意義，而非僅教導算則口訣',
+        hour1Theory: '闡釋「相同單位分數才能相加減（通分的本質）」、分數乘以分數的單位量再分割意義，以及「包含除」觀點下的分數除法意義。',
+        hour2Practice: '以矩形面積雙向重疊模型解釋分數乘法；小組討論並演示「分數除法為何可以顛倒相乘」的三種概念說理路徑（等值分數、包含除、乘除互逆）。',
+        tools: ['透明方格投影片', '面積分割學習單'],
+        assignmentId: null,
+        assignmentText: '比較兩個版本教科書的分數除法單元編排差異',
+        isMilestone: false
+      },
+      {
+        week: 8,
+        stage: 'stage2',
+        stageLabel: '第二階段：九大主軸',
+        title: '小數',
+        codes: 'N-3-10、N-4-7、N-4-8、N-5-8、N-5-9、N-6-4',
+        objective: '連結小數與十進位值、分數，辨識小數比大小與小數點對齊迷思',
+        hour1Theory: '建構小數作為「十進分數」與「整數位值向右延伸（十分位、百分位、千分位）」的雙重連結，分析「小數乘以 10 小數點右移」的位值本質。',
+        hour2Practice: '以數線與百格板（1 張百格板代表 1）具體表徵小數；分析學童受整數長度迷思影響寫出「0.25 > 0.3」的錯誤作答與診斷策略。',
+        tools: ['百格板（代表1）', '小數數線尺', '小數位值表'],
+        assignmentId: 'w8',
+        assignmentText: '繳交期中教案主題與初稿大綱',
+        isMilestone: false
+      },
+      {
+        week: 9,
+        stage: 'stage2',
+        stageLabel: '期中工作坊',
+        title: '教案寫作工作坊（取代期中考）',
+        codes: '學習表現與學習內容的雙向對應',
+        objective: '寫出素養導向教案的具體學習目標、核心提問與多元評量設計',
+        hour1Theory: '解析素養導向教案結構要素：如何將抽象課綱編碼轉化為可觀察的學生行為目標，並設計具認知挑戰性的核心提問（Key Questions）。',
+        hour2Practice: '分組進行期中教案初稿同儕互評，依據「期中素養導向教案評分規準（Rubrics）」互相檢核表徵轉換與學習單診斷性，現場修訂教案。',
+        tools: ['教案評分規準檢核表', '素養教案範本'],
+        assignmentId: 'w9',
+        assignmentText: '繳交修訂後之期中教案（可作為期末試教藍本）',
+        isMilestone: true
+      },
+      {
+        week: 10,
+        stage: 'stage2',
+        stageLabel: '第二階段：九大主軸',
+        title: '量與實測（一）：長度、面積、體積',
+        codes: 'N-2-11、N-3-12、N-3-14、N-4-11、N-4-12、N-5-12、N-5-14',
+        objective: '說明量的學習四階段（直接比較、間接比較、個別單位、普遍單位）與量感培養',
+        hour1Theory: '闡述保留概念（Conservation）與量的學習四階段發展歷程，解析一維長度、二維面積與三維體積在單位換算（10進位 vs. 100進位 vs. 1000進位）的認知負荷。',
+        hour2Practice: '實測教室物件建立量感基準；分析學童「面積與周長公式混淆（如面積變大周長一定變大）」的經典迷思與幾何拼排補救活動。',
+        tools: ['公分方格紙', '白色積木（1立方公分）', '捲尺'],
+        assignmentId: null,
+        assignmentText: '設計一個結合生活情境的量感估測活動',
+        isMilestone: false
+      },
+      {
+        week: 11,
+        stage: 'stage2',
+        stageLabel: '第二階段：九大主軸',
+        title: '量與實測（二）：時間、容量、重量',
+        codes: 'N-1-6、N-2-12 至 N-2-14、N-3-15 至 N-3-17、N-4-13、N-5-13、N-5-15、N-5-16',
+        objective: '區分「時刻」與「時間量」，處理時間非十進位換算與複名數計算',
+        hour1Theory: '區辨時間的「點（時刻，如 3:20）」與「段（時間量，如 3 小時 20 分）」概念，分析 60 進位退位借位困難，以及容量與重量在視覺知覺上的保留迷思。',
+        hour2Practice: '操作連動時鐘鐘面、標準量杯與天平／電子秤；設計「時間數軸線（Timeline）」策略解決跨午時間計算問題。',
+        tools: ['連動鐘面教具', '標準量杯組', '天平與法碼'],
+        assignmentId: null,
+        assignmentText: '整理國小各量與實測單元之單位換算與教學難點對照表',
+        isMilestone: false
+      },
+      {
+        week: 12,
+        stage: 'stage2',
+        stageLabel: '第二階段：九大主軸',
+        title: '幾何（一）：平面圖形',
+        codes: 'S-2-2、S-3-2、S-3-3、S-4-5 至 S-4-8、S-5-1、S-5-2',
+        objective: '以范希爾（Van Hiele）幾何思考層次分析教材與學生圖形分類特徵',
+        hour1Theory: '深入探討范希爾幾何思考層次（Level 0 視覺期、Level 1 分析期、Level 2 非形式演繹期），解析國小學童為何認為「斜放的正方形不是正方形」及「長方形不是平行四邊形」。',
+        hour2Practice: '操作七巧板、幾何釘板與 GeoGebra 動態幾何軟體；進行四邊形包含關係（正方形 ⊂ 長方形 ⊂ 平行四邊形）分類與圖形性質驗證。',
+        tools: ['七巧板', '幾何釘板', 'GeoGebra 動態幾何'],
+        assignmentId: null,
+        assignmentText: '分析一個國小幾何單元的范希爾思考層次要求',
+        isMilestone: false
+      },
+      {
+        week: 13,
+        stage: 'stage2',
+        stageLabel: '第二階段：九大主軸',
+        title: '幾何（二）：角、對稱、圓與立體',
+        codes: 'S-3-1、N-4-10、S-4-1、S-5-3 至 S-5-7、S-6-3、S-6-4',
+        objective: '說明量角器實測迷思、線對稱性質，以及圓周率與柱體體積公式的推導活動',
+        hour1Theory: '解析角的靜態與動態（旋轉）雙重意義、量角器內外圈刻度看錯迷思、線對稱圖形之對稱軸垂直平分性質，以及圓面積「化圓為方」極限分割思想。',
+        hour2Practice: '製作正方體與柱體展開圖訓練空間透視；實測不同圓形物件周長與直徑推估圓周率；完成第 17–18 週微型試教主題確認與抽籤。',
+        tools: ['透明量角器', '鏡面反射板', '立體展開圖教具'],
+        assignmentId: null,
+        assignmentText: '設計一個幾何公式推導或量角器迷思診斷活動',
+        isMilestone: false
+      },
+      {
+        week: 14,
+        stage: 'stage2',
+        stageLabel: '第二階段：九大主軸',
+        title: '比與比例',
+        codes: 'N-5-10、N-6-6 至 N-6-8、S-6-1、S-6-2',
+        objective: '辨識加法思維與比例思維，說明基準量、比較量與比例尺之教學表徵',
+        hour1Theory: '剖析學童從「加法思維（差量比較）」躍遷至「乘法／比例思維（倍數關係）」的認知轉折，釐清基準量（1倍量）、比較量與百分率、比例尺之關聯。',
+        hour2Practice: '操作果汁濃度調配情境、地圖比例尺縮放任務，並練習運用雙線段圖（Double Number Line）拆解基準量與比較量應用題。',
+        tools: ['雙線段圖表徵板', '地圖比例尺實例'],
+        assignmentId: null,
+        assignmentText: '收集生活中的比例或基準量／比較量問題 3 題並附解法',
+        isMilestone: false
+      },
+      {
+        week: 15,
+        stage: 'stage2',
+        stageLabel: '第二階段：九大主軸',
+        title: '關係與代數前置',
+        codes: 'R-1-1、R-2-1、R-3-2、R-4-1 至 R-4-4、R-5-1 至 R-5-3、R-6-1 至 R-6-4',
+        objective: '說明等號的「關係意義」、運算律應用與數量模式如何銜接國中代數',
+        hour1Theory: '探討早期的代數思維（Early Algebra），解析學童將等號視為「算出答案的指令（操作意義）」而非「左右兩邊等價（關係意義）」的根本原因。',
+        hour2Practice: '分析「8 + 4 = □ + 5」學童常見填寫 12 或 17 的作答迷思；操作天平模型與幾何圖形規律模式（火柴棒／方格增長）引導一般化表徵。',
+        tools: ['等式天平教具', '幾何規律圖卡'],
+        assignmentId: null,
+        assignmentText: '設計一個國小高年級數量模式推理任務',
+        isMilestone: false
+      },
+      {
+        week: 16,
+        stage: 'stage2',
+        stageLabel: '第二階段：九大主軸',
+        title: '資料與可能性',
+        codes: 'D-1-1、D-2-1、D-3-1、D-4-1、D-5-1、D-6-1、D-6-2',
+        objective: '依資料類型選擇統計圖表，建立經驗機率與不確定性直覺（不超前教分數機率公式）',
+        hour1Theory: '說明離散類別資料（長條圖）、連續變化趨勢（折線圖）與部分占全體比例（圓形圖）的選用原則，並釐清國小「不確定性」課綱定位（避免超前教導國中機率分數計算）。',
+        hour2Practice: '進行班級真實資料蒐集與製圖（辨識截斷縱軸之誤導性圖表）；操作擲硬幣與轉盤實驗建立大數法則直覺；完成試教教案定稿檢核。',
+        tools: ['機率轉盤與硬幣', '誤導性統計圖表案例'],
+        assignmentId: 'w16',
+        assignmentText: '繳交期末試教教案定稿與自製教具／學習單',
+        isMilestone: false
+      },
+      {
+        week: 17,
+        stage: 'stage3',
+        stageLabel: '第三階段：微型試教',
+        title: '微型試教（一）',
+        codes: '學生自選主題（對應課綱特定條目）',
+        objective: '實際展現素養導向數學教學，並依據試教評分規準進行同儕互評',
+        hour1Theory: '試教前觀課重點提示：聚焦「數學語言精確度」、「具體－圖像－符號表徵轉換流暢度」及「面對學生錯誤回答的提問鷹架」。',
+        hour2Practice: '前半組別進行分組微型試教（每組 12–15 分鐘現場教學演示 + 3–5 分鐘同儕與教師規準回饋），觀課者即時填寫 Rubrics 互評表。',
+        tools: ['微型試教評分規準表', '課堂倒數計時器', '自製教具'],
+        assignmentId: 'w17',
+        assignmentText: '撰寫個人試教觀察與自評反思紀錄',
+        isMilestone: true
+      },
+      {
+        week: 18,
+        stage: 'stage3',
+        stageLabel: '第三階段：微型試教',
+        title: '微型試教（二）與課程總結',
+        codes: '學生自選主題（統整 9 條主軸）',
+        objective: '完成所有組別試教，統整國小數學 9 條主軸核心教學理念',
+        hour1Theory: '後半組別完成微型試教與同儕規準回饋，針對兩週試教中出現的共性教學亮點與迷思引導盲點進行深度剖析。',
+        hour2Practice: '全學期九大教學主軸知識地圖總回顧、師資生教學信念分享與綜合座談，彙整繳交期末完整教學檔案。',
+        tools: ['九大主軸統整心智圖', '期末教學檔案檢核表'],
+        assignmentId: 'w18',
+        assignmentText: '繳交期末作業（完整教學檔案：終版教案、教具、試教省思）',
+        isMilestone: true
+      }
+    ];
+
+    // =========================================================================
+    // 2. RUBRICS DATA (Section 伍)
+    // =========================================================================
+    const rubricsData = {
+      midterm: [
+        {
+          dimension: '課綱對應與教材分析 (25%)',
+          excellent: '精準對應核心素養、學習表現與學習內容編碼；深入剖析概念脈絡、先備知識及學童常見迷思。',
+          acceptable: '正確列出課綱編碼與單元目標；能指出基本概念脈絡，但對學童迷思概念分析較為簡略。',
+          needsWork: '課綱編碼對應有誤或遺漏；僅照抄教科書教師手冊內容，缺乏獨立教材脈絡分析。'
+        },
+        {
+          dimension: '教學活動與表徵轉換 (35%)',
+          excellent: '情境生活化且緊扣數學本質；善用具體物、圖像與符號表徵轉換，引導學生自行建構概念，無關鍵字解題陷阱。',
+          acceptable: '教學流程順暢，有使用教具或圖像輔助，但表徵間的連結略顯生硬，仍偏重教師講述與算則示範。',
+          needsWork: '教學活動脫離數學核心概念，或直接灌輸解題公式與口訣，缺乏具體操作與概念理解歷程。'
+        },
+        {
+          dimension: '核心提問與鷹架引導 (20%)',
+          excellent: '設計具思考層次的關鍵提問（如「為什麼」、「怎麼知道」），並預設學生可能錯誤回應及差異化補救鷹架。',
+          acceptable: '列有教師提問與學生預期回答，但問題多屬封閉式記憶或計算題，對錯誤回應缺乏引導策略。',
+          needsWork: '教案中缺乏師生互動提問設計，僅呈現單向步驟流水帳。'
+        },
+        {
+          dimension: '學習評量與結構完整 (20%)',
+          excellent: '形成性與總結性評量緊扣學習目標；學習單設計具診斷價值；教案格式嚴謹、時間分配合理。',
+          acceptable: '評量方式大致符合目標，附有學習單或習題，但時間分配略顯失衡或部分文字敘述不夠精確。',
+          needsWork: '評量內容與教學目標不一致，缺漏學習單附件，或教案結構殘缺。'
+        }
+      ],
+      final: [
+        {
+          dimension: '數學語言與概念正確性 (試教 30%)',
+          excellent: '數學專有名詞、定義與單位使用完全精確；能清楚闡釋算則背後的數學意義，無任何概念性口誤。',
+          acceptable: '整體概念正確，偶有口語化不精確表達（如混淆「數字」與「數」、「時刻」與「時間」），能即時修正。',
+          needsWork: '出現明顯數學概念錯誤，或向學生傳遞錯誤的解題規則與迷思。'
+        },
+        {
+          dimension: '教具操作與課室互動 (試教 30%)',
+          excellent: '教具／數位工具操作流暢、視覺清晰；善用追問引導學生發表想法，並能敏銳捕捉學生迷思給予鷹架。',
+          acceptable: '有展示教具與板書，但操作略顯生疏；有安排互動提問，但多由教師自行說出標準答案，候答時間不足。',
+          needsWork: '教具準備不足或板書雜亂難以辨識；全程單向講述，完全缺乏與學生的實質互動。'
+        },
+        {
+          dimension: '教學節奏與時間掌控 (試教 20%)',
+          excellent: '教學起承轉合明確，在 12–15 分鐘內完整呈現核心概念建構歷程並做出精準小結，時間掌控恰到好處。',
+          acceptable: '教學內容大致完成，但導入過長導致核心概念或總結略顯倉促，時間誤差在 2 分鐘以內。',
+          needsWork: '時間嚴重超時或過早結束，未能呈現該節課之核心教學重點。'
+        },
+        {
+          dimension: '專業省思與檔案統整 (期末檔案 20%)',
+          excellent: '能客觀分析試教亮點與盲點，具體修正終版教案與學習單；教學檔案結構完整、美觀且具實務推廣價值。',
+          acceptable: '有撰寫試教心得並附終版教案，但省思多停留在表面感受（如「太緊張」），教案修正幅度有限。',
+          needsWork: '缺乏實質教學省思，期末檔案僅直接沿用期中教案，未依回饋進行任何修訂。'
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 3. ASSIGNMENTS SPECIFICATION & STUDENT SELF-CHECKLIST (Mode A)
+    // =========================================================================
+    const STUDENT_CHECKLIST_KEY = 'elem_math_pedagogy_checklist_v1';
+
+    const assignmentsList = [
+      {
+        id: 'w1',
+        week: '第 1 週',
+        title: 'W1 年級全部學習內容條目彙整',
+        category: '每週單元作業 (15%)',
+        due: '2026/09/20',
+        desc: '選定國小一至六年級任一年級，完整列出該年級 N、S、R、D 四大主軸學習內容條目並標註跨年級銜接關係。',
+        deliverable: 'PDF 或 Word 條目彙整表（小組課堂啟動、課後彙整上傳）',
+        lmsUrl: ''
+      },
+      {
+        id: 'w2',
+        week: '第 2 週',
+        title: 'W2 數學學習理論文獻閱讀報告',
+        category: '每週單元作業 (15%)',
+        due: '2026/09/27',
+        desc: '選讀一篇關於布魯納 CPA 表徵轉換或皮亞傑保留概念之期刊文獻，撰寫 800 字摘要與國小教學啟示。',
+        deliverable: '800 字文獻閱讀心得報告（PDF 檔）',
+        lmsUrl: ''
+      },
+      {
+        id: 'w3',
+        week: '第 3 週',
+        title: 'W3 位值迷思診斷概念題設計（3 題）',
+        category: '每週單元作業 (15%)',
+        due: '2026/10/04',
+        desc: '設計 3 題診斷學童位值與「零佔位」迷思的選擇題，並詳述每個錯誤選項背後的學童迷思成因。',
+        deliverable: '3 題診斷題目與誘答選項分析單（Word / PDF）',
+        lmsUrl: ''
+      },
+      {
+        id: 'w6',
+        week: '第 6 週',
+        title: 'W6 分數概念建立微格教學活動設計【試行作業】',
+        category: '每週單元作業 (15%)',
+        due: '2026/10/25',
+        desc: '【本次試行作業】針對 N-3-9 或 N-4-6 設計 10 分鐘微格教學活動，透過分數板或摺紙打破「等分不等量／離散量單位混淆」迷思，並附 1 題診斷選擇題與誘答解析。',
+        deliverable: '10 分鐘微格活動設計單＋1 題迷思診斷題（命名：W06_分數概念設計_學號姓名.pdf）',
+        lmsUrl: ''
+      },
+      {
+        id: 'w8',
+        week: '第 8 週',
+        title: 'W8 期中素養教案主題與初稿大綱',
+        category: '期中素養教案 (20%)',
+        due: '2026/11/08',
+        desc: '選定國小數學單元（40 分鐘一節課），提交核心素養、學習表現／內容雙向對應表與教學流程初稿大綱，供第 9 週工作坊互評。',
+        deliverable: '素養教案初稿大綱（使用共用模板二）',
+        lmsUrl: ''
+      },
+      {
+        id: 'w9',
+        week: '第 9 週',
+        title: 'W9 修訂後完整期中素養教案',
+        category: '期中素養教案 (20%)',
+        due: '2026/11/15',
+        desc: '依據第 9 週教案寫作工作坊同儕互評意見修訂後，正式繳交完整教案與學習單附件。',
+        deliverable: '完整期中素養教案＋學習單附件（對照 Rubrics 一）',
+        lmsUrl: ''
+      },
+      {
+        id: 'w16',
+        week: '第 16 週',
+        title: 'W16 期末試教教案定稿與自製教具',
+        category: '微型試教與互評 (30%)',
+        due: '2027/01/03',
+        desc: '繳交第 17–18 週現場試教最終定稿教案、簡報與自製教具／GeoGebra 檔案。',
+        deliverable: '試教定稿教案＋教學簡報／數位教具連結',
+        lmsUrl: ''
+      },
+      {
+        id: 'w17',
+        week: '第 17 週',
+        title: 'W17 個人試教觀察與自評反思紀錄',
+        category: '微型試教與互評 (30%)',
+        due: '2027/01/10',
+        desc: '完成同儕觀課互評表（共用模板三），並針對本組試教演練進行自我檢核與改進策略分析。',
+        deliverable: '同儕互評紀錄與個人試教自評單',
+        lmsUrl: ''
+      },
+      {
+        id: 'w18',
+        week: '第 18 週',
+        title: 'W18 期末完整教學檔案（終版彙整）',
+        category: '期末完整教學檔案 (20%)',
+        due: '2027/01/17',
+        desc: '彙整全學期成果：依試教回饋修正之最終版教案、修訂前後對照表、自製教具圖檔及深度教學省思報告。',
+        deliverable: '完整教學檔案 PDF（使用共用模板四檢核彙整）',
+        lmsUrl: ''
+      }
+    ];
+
+    let studentCompletedIds = [];
+
+    // =========================================================================
+    // 4. DISCUSSION FORUM & LIVE TOOLS DATA (Full Semester W1–W18)
+    // =========================================================================
+    let forumPosts = [
+      {
+        id: 'post-fraction-pilot',
+        weekTag: 'W6-7 分數概念與運算',
+        author: '王教授（授課教師）',
+        time: '置頂討論題',
+        title: '【W6–7 分數討論】學生問：「為什麼 1/2 + 1/3 不能直接分子加分子、分母加分母變成 2/5？」',
+        content: '在五年級「異分母分數加法（N-5-4）」課堂上，有學生舉手提問：「老師，平常 1 個紅豆餅加 1 個奶油餅就是 2 個餅，為什麼 1/2 張紙加 1/3 張紙不能直接相加變成 2/5 張？」請各組用國小五年級學生聽得懂的生活比喻或分數板操作在下方回覆！',
+        likes: 21,
+        liked: false,
+        isFeatured: true,
+        replies: [
+          {
+            author: '林佳穎（師資生）',
+            isTeacher: false,
+            text: '我會先拿分數板把 1/2 和 1/3 拼起來給他看，讓他發現拼起來已經超過半張紙很多了，但 2/5 連一半（2.5/5）都不到，從量感上先打破 2/5 的合理性，再引導他把兩張紙都切成一樣大的 1/6 小格才能數！'
+          }
+        ]
+      },
+      {
+        id: 'post-four-ops',
+        weekTag: 'W4-5 四則運算',
+        author: '王教授（授課教師）',
+        time: '置頂討論題',
+        title: '【W4–5 四則運算】如何向三年級解釋「40 + 15 × 3」不能從左到右先算「40 + 15」？',
+        content: '布題：「一枝原子筆 15 元，買 3 枝原子筆和一個 40 元的鉛筆盒，共要付多少元？」小華列出 40 + 15 × 3，卻從左到右算成 55 × 3 = 165 元！請避免使用「因為數學規定先乘除後加減」，試著用購物情境的金額意義引導小華發現錯誤。',
+        likes: 18,
+        liked: false,
+        isFeatured: true,
+        replies: []
+      },
+      {
+        id: 'post-1',
+        weekTag: 'W8 小數迷思',
+        author: '陳柏宇（師資生）',
+        time: '2 小時前',
+        title: '四年級學生認為「0.25 > 0.3」，該用百格板還是數線介入比較有效？',
+        content: '在模擬教學演練時，學生堅持 25 比 3 大，所以 0.25 大於 0.3。如果同時用百格板塗色（25格 vs. 30格）和數線標示位置，哪一種表徵應該先出現比較符合布魯納的理論？',
+        likes: 14,
+        liked: false,
+        isFeatured: true,
+        replies: [
+          {
+            author: '王教授（授課教師）',
+            isTeacher: true,
+            text: '非常好的教學洞察！建議先用「百格板（面積具體表徵）」讓學生直觀看到 0.3 是 3 條（30 個 0.01），而 0.25 只有 2 條半（25 個 0.01）；建立等值小數 0.3 = 0.30 的概念後，再過渡到「數線（長度抽象表徵）」做大小比較，這樣最符合 CPA 表徵階梯！'
+          }
+        ]
+      },
+      {
+        id: 'post-measurement',
+        weekTag: 'W10-11 量與實測',
+        author: '王教授（授課教師）',
+        time: '置頂討論題',
+        title: '【W10–11 時間計算】學生直式減法算出「5 時 15 分 － 2 時 40 分 ＝ 2 時 75 分」怎麼救？',
+        content: '三年級學生在計算跨小時的時間減法時，習慣十進位借位，把借來的 1 小時當成 100 分鐘，算出「2 時 75 分」。如果你是老師，會如何利用「連動時鐘」或「時間數軸線」引導他自己發現 75 分鐘已經超過 1 小時？',
+        likes: 16,
+        liked: false,
+        isFeatured: true,
+        replies: []
+      },
+      {
+        id: 'post-3',
+        weekTag: 'W12-13 幾何思考',
+        author: '黃子軒（師資生）',
+        time: '3 天前',
+        title: '范希爾幾何思考層次：四年級學生無法接受「正方形是一種長方形」怎麼辦？',
+        content: '根據 Van Hiele 層次，四年級學生大多處於 Level 1（分析期），能說出正方形四邊等長、長方形對邊等長，但要進入 Level 2（非形式演繹期）理解包含關係好像很困難。',
+        likes: 9,
+        liked: false,
+        isFeatured: false,
+        replies: [
+          {
+            author: '吳佩珊（師資生）',
+            isTeacher: false,
+            text: '我們在 W12 用 GeoGebra 拉動長方形的邊長，當長邊慢慢縮短到跟寬邊一樣長時，學生就會驚呼「它變成正方形了，但四個角還是直角！」，這個動態視覺效果超好！'
+          }
+        ]
+      },
+      {
+        id: 'post-ratio-data',
+        weekTag: 'W14-16 比、代數與統計',
+        author: '王教授（授課教師）',
+        time: '置頂討論題',
+        title: '【W14–16 基準量與比較量】打七五折後賣 1200 元，為何學生直接算「1200 × 0.75 = 900」？',
+        content: '六年級學生看到題目出現「七五折」與「1200 元」，不假思索就把兩個數字相乘，算出打折後比折價後還便宜的 900 元。請師資生設計一組「雙線段圖」與一句關鍵提問，引導學生分辨誰才是「基準量（1 倍量）」！',
+        likes: 15,
+        liked: false,
+        isFeatured: true,
+        replies: []
+      }
+    ];
+
+    const livePollsData = [
+      {
+        question: '【W6 分數試行】一盒巧克力有 12 顆，小美吃了 1/3 盒，學童卻回答「1/4 盒」。請問學童最可能卡在哪個認知關卡？',
+        options: [
+          { text: 'A. 混淆「整體 1（1 盒 12 顆）」與「部分個數（4 顆）」，將算出的 4 顆直接套回分母變成 1/4', votes: 26 },
+          { text: 'B. 不會計算 12 ÷ 3 = 4 的基本除法', votes: 2 },
+          { text: 'C. 誤以為 1/3 盒一定只能代表 1 顆巧克力', votes: 4 },
+          { text: 'D. 無法分辨分子與分母的上下位置', votes: 2 }
+        ],
+        votedIndex: null
+      },
+      {
+        question: '【W4 加減題型】「哥哥比弟弟多 5 顆糖，哥哥有 12 顆，弟弟有幾顆？」屬於哪類語意結構？',
+        options: [
+          { text: 'A. 改變型（拿走）— 結果量未知', votes: 4 },
+          { text: 'B. 合併型 — 部分量未知', votes: 3 },
+          { text: 'C. 比較型 — 基準量（較小量）未知，語意與運算方向相反', votes: 25 },
+          { text: 'D. 添加型 — 改變量未知', votes: 1 }
+        ],
+        votedIndex: null
+      },
+      {
+        question: '【W5 乘除與餘數】26 顆巧克力每 4 顆裝一盒，某生寫出「26 ÷ 4 = 5 … 6（裝滿 5 盒剩 6 顆）」。最核心的概念錯誤為何？',
+        options: [
+          { text: 'A. 未建立「餘數必須小於除數（滿 4 顆就能再裝 1 盒）」的分裝本質', votes: 28 },
+          { text: 'B. 誤將「等分除」情境當成「包含除」列式', votes: 2 },
+          { text: 'C. 九九乘法背錯，以為 4 × 5 = 26', votes: 1 },
+          { text: 'D. 誤用「商＋1」進位法處理餘數', votes: 2 }
+        ],
+        votedIndex: null
+      },
+      {
+        question: '【W8 小數迷思】學生認為「0.25 > 0.3」時，最推薦優先介入哪種表徵？',
+        options: [
+          { text: 'A. 直接教導小數點後補零（0.3 = 0.30）的算則口訣', votes: 3 },
+          { text: 'B. 使用百格板（1張百格板=1）比較 25 格與 3 條（30格）的大小', votes: 22 },
+          { text: 'C. 背誦十分位、百分位的位名口訣', votes: 4 },
+          { text: 'D. 直接轉換成分數 25/100 與 3/10 做通分', votes: 3 }
+        ],
+        votedIndex: null
+      },
+      {
+        question: '【W12 幾何迷思】四年級學生看到旋轉 45° 擺放的正方形（尖角朝上），堅持說「這是菱形，不是正方形」。該生處於范希爾哪一層次？',
+        options: [
+          { text: 'A. Level 0 視覺期（僅依標準水平擺放的外觀輪廓辨認圖形）', votes: 27 },
+          { text: 'B. Level 1 分析期（已能分析四邊等長與四角直角性質）', votes: 3 },
+          { text: 'C. Level 2 非形式演繹期（已理解正方形與菱形的包含關係）', votes: 2 },
+          { text: 'D. Level 3 形式演繹期（能進行幾何公理證明）', votes: 0 }
+        ],
+        votedIndex: null
+      },
+      {
+        question: '【W14 比與比例】原本 2 匙茶葉配 3 杯水，改用 6 匙茶葉時某生誤答「需要 3 + 4 = 7 杯水」。該生展現了哪種錯誤思維？',
+        options: [
+          { text: 'A. 加法思維（Additive Thinking）干擾，誤將倍數比例當成差量加減', votes: 29 },
+          { text: 'B. 基準量與比較量位置顛倒', votes: 2 },
+          { text: 'C. 誤將比值寫成最簡整數比', votes: 1 },
+          { text: 'D. 單位換算進率背誦錯誤', votes: 1 }
+        ],
+        votedIndex: null
+      },
+      {
+        question: '【W15 代數前置】國小學童寫出「8 + 4 = 12 + 5」的主因是什麼？',
+        options: [
+          { text: 'A. 將等號「=」視為「算出前面答案」的操作指令，而非左右等價關係', votes: 24 },
+          { text: 'B. 學生加法計算粗心算錯', votes: 2 },
+          { text: 'C. 學生不認識「+」號的合併意義', votes: 1 },
+          { text: 'D. 題目缺少括號導致運算順序混淆', votes: 5 }
+        ],
+        votedIndex: null
+      }
+    ];
+
+    const curriculumCodesDict = {
+      'N-1-1': { grade: '一年級', axis: '數與量（整數）', desc: '一百以內的數：含操作活動。用數表示多少與順序。結合數數、位值表徵、位值表。位值單位「個」和「十」。' },
+      'N-2-1': { grade: '二年級', axis: '數與量（整數）', desc: '一千以內的數：含位值積木操作活動。結合點數、位值表徵、位值表。位值單位「百」。位值單位換算。' },
+      'N-2-10': { grade: '二年級', axis: '數與量（單位分數）', desc: '單位分數的認識：從等分配的活動（如摺紙）認識單部分為全部的「幾分之一」。知道日常語言「的一半」、「的二分之一」、「的四分之一」的溝通意義。' },
+      'N-3-1': { grade: '三年級', axis: '數與量（整數）', desc: '一萬以內的數：含位值積木操作活動。結合點數、位值表徵、位值表。位值單位「千」。位值單位換算。' },
+      'N-3-9': { grade: '三年級', axis: '數與量（分數）', desc: '簡單同分母分數：結合操作活動與整數經驗。簡單同分母分數比較、加、減的意義。牽涉之分數與運算結果皆不超過 2。' },
+      'N-4-5': { grade: '四年級', axis: '數與量（分數）', desc: '同分母分數：一般同分母分數教學（包括「真分數」、「假分數」、「帶分數」名詞引入）。假分數和帶分數之變換。' },
+      'N-4-6': { grade: '四年級', axis: '數與量（等值分數）', desc: '等值分數：由操作活動中理解等值分數的意義。簡單異分母分數的比較、加、減的意義。簡單分數與小數的互換。' },
+      'N-4-10': { grade: '四年級', axis: '數與量（角與實測）', desc: '角度：「度」（同 S-4-1）。量角器的操作。實測、估測與計算。以角的合成認識 180 度到 360 度之間的角度。' },
+      'N-5-4': { grade: '五年級', axis: '數與量（分數運算）', desc: '異分母分數：用約分、擴分處理等值分數並做比較。用通分做異分母分數的加減。養成利用約分化簡分數計算習慣。' },
+      'N-5-5': { grade: '五年級', axis: '數與量（分數乘法）', desc: '分數的乘法：整數乘以分數、分數乘以分數的意義。知道用約分簡化乘法計算。處理乘積一定比被乘數大的錯誤類型。' },
+      'N-5-10': { grade: '五年級', axis: '數與量（比率與百分率）', desc: '解題：比率與應用。整數相除的應用。含「百分率」、「折」、「成」。' },
+      'N-6-3': { grade: '六年級', axis: '數與量（分數除法）', desc: '分數的除法：整數除以分數、分數除以分數的意義。最後理解除以一數等於乘以其倒數之公式。' },
+      'N-6-8': { grade: '六年級', axis: '數與量（基準量與比較量）', desc: '解題：基準量與比較量。比和比值的應用。含交換基準時之關係。' },
+      'R-2-4': { grade: '二年級', axis: '關係（代數前置）', desc: '加法與減法的關係：加減互逆。應用於驗算與解題。' },
+      'R-6-1': { grade: '六年級', axis: '關係（符號代表數）', desc: '符號代表數：在情境中理解符號可以代表未知數或變數，並能進行簡單列式與求值。' },
+      'S-4-5': { grade: '四年級', axis: '空間與形狀（幾何）', desc: '三角形：以邊與角的特徵認識特殊三角形並能作圖。如正三角形、等腰三角形、直角三角形、銳角三角形、鈍角三角形。' },
+      'S-6-3': { grade: '六年級', axis: '空間與形狀（圓與扇形）', desc: '圓周率、圓周長、圓面積、扇形面積：用分割說明圓面積公式。求扇形弧長與面積。' },
+      'D-5-1': { grade: '五年級', axis: '資料與不確定性', desc: '製作折線圖：製作生活中的折線圖。' },
+      'D-6-2': { grade: '六年級', axis: '資料與不確定性', desc: '解題：可能性。從具體情境中認識事件發生的可能性大小（不超前教導國中機率分數公式）。' }
+    };
+
+    // =========================================================================
+    // 5. STATE & INITIALIZATION
+    // =========================================================================
+    let currentRole = 'student';
+    let currentStageFilter = 'all';
+    let currentRubricTab = 'midterm';
+    let currentForumFilter = 'all';
+
+    let timerSeconds = 15 * 60;
+    let timerInterval = null;
+    let isTimerRunning = false;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadCloudConfigFromStorage();
+      loadStudentChecklistFromStorage();
+      renderRubricTable('midterm');
+      renderCurriculumList();
+      renderLmsPortalBanner();
+      renderAssignmentsModule();
+      renderForumPosts();
+      renderLivePoll();
+      renderMasterCloudFolder();
+      renderCloudResourceCards();
+    });
+
+    // =========================================================================
+    // 6. NAVIGATION & ROLE SWITCHING
+    // =========================================================================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('tab-active'));
+
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+      document.getElementById(`nav-${tabId}`).classList.add('tab-active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchRole(role) {
+      currentRole = role;
+      const btnStudent = document.getElementById('btn-role-student');
+      const btnTeacher = document.getElementById('btn-role-teacher');
+      const banner = document.getElementById('role-banner');
+      const bannerText = document.getElementById('role-banner-text');
+
+      if (role === 'student') {
+        btnStudent.className = 'px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-md transition-all flex items-center gap-1.5 bg-amber-500 text-slate-950 shadow';
+        btnTeacher.className = 'px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-md transition-all flex items-center gap-1.5 text-slate-300 hover:text-white';
+        banner.className = 'bg-amber-50 border-b border-amber-200 text-amber-900 text-xs sm:text-sm py-2 px-4';
+        bannerText.innerHTML = '您目前處於<strong>【師資生／學生視角】</strong>：可檢視每週雙軌教材、前往學校學習平台繳交作業、開啟雲端共用模板及參與迷思討論。';
+
+        document.getElementById('btn-edit-lms-portal').classList.add('hidden');
+        document.getElementById('btn-edit-master-folder').classList.add('hidden');
+        document.getElementById('teacher-cloud-backup-bar').classList.add('hidden');
+        document.getElementById('btn-add-cloud-card').classList.add('hidden');
+      } else {
+        btnTeacher.className = 'px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-md transition-all flex items-center gap-1.5 bg-emerald-500 text-slate-950 shadow';
+        btnStudent.className = 'px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-md transition-all flex items-center gap-1.5 text-slate-300 hover:text-white';
+        banner.className = 'bg-emerald-50 border-b border-emerald-200 text-emerald-900 text-xs sm:text-sm py-2 px-4';
+        bannerText.innerHTML = '您目前處於<strong>【教師／助教後台視角】</strong>：可設定學校數位學習平台（LMS）收件網址、Google Drive 雲端總資料夾與各模板連結，並匯出備份設定。';
+
+        document.getElementById('btn-edit-lms-portal').classList.remove('hidden');
+        document.getElementById('btn-edit-master-folder').classList.remove('hidden');
+        document.getElementById('teacher-cloud-backup-bar').classList.remove('hidden');
+        document.getElementById('btn-add-cloud-card').classList.remove('hidden');
+      }
+      renderForumPosts();
+      renderCloudResourceCards();
+      showToast(role === 'student' ? '已切換至【學生視角】' : '已切換至【教師／助教後台視角】', 'info');
+    }
+
+    // =========================================================================
+    // 7. MODULE 1: RUBRICS TABLE RENDERING
+    // =========================================================================
+    function switchRubric(type) {
+      currentRubricTab = type;
+      const btnMid = document.getElementById('rubric-btn-midterm');
+      const btnFin = document.getElementById('rubric-btn-final');
+
+      if (type === 'midterm') {
+        btnMid.className = 'px-4 py-2 text-xs sm:text-sm font-bold rounded-lg bg-navy text-white shadow-xs transition-all';
+        btnFin.className = 'px-4 py-2 text-xs sm:text-sm font-bold rounded-lg text-slate-600 hover:text-navy transition-all';
+      } else {
+        btnFin.className = 'px-4 py-2 text-xs sm:text-sm font-bold rounded-lg bg-navy text-white shadow-xs transition-all';
+        btnMid.className = 'px-4 py-2 text-xs sm:text-sm font-bold rounded-lg text-slate-600 hover:text-navy transition-all';
+      }
+      renderRubricTable(type);
+    }
+
+    function renderRubricTable(type) {
+      const rows = rubricsData[type];
+      const container = document.getElementById('rubric-table-container');
+
+      let html = `
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-navy text-white">
+              <th class="py-3.5 px-4 w-1/5 font-bold">評量向度（權重）</th>
+              <th class="py-3.5 px-4 w-[27%] font-bold bg-emerald-800/80"><i class="fa-solid fa-award mr-1.5 text-emerald-300"></i>優良（85–100 分）</th>
+              <th class="py-3.5 px-4 w-[27%] font-bold bg-amber-800/80"><i class="fa-solid fa-check-circle mr-1.5 text-amber-300"></i>尚可（70–84 分）</th>
+              <th class="py-3.5 px-4 w-[26%] font-bold bg-slate-800"><i class="fa-solid fa-triangle-exclamation mr-1.5 text-red-300"></i>待改進（69 分以下）</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+      `;
+
+      rows.forEach((r, idx) => {
+        const bgClass = idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70';
+        html += `
+          <tr class="${bgClass} hover:bg-blue-50/30 transition-colors">
+            <td class="py-3.5 px-4 font-bold text-navy align-top">${r.dimension}</td>
+            <td class="py-3.5 px-4 text-slate-700 leading-relaxed align-top border-l border-slate-100">${r.excellent}</td>
+            <td class="py-3.5 px-4 text-slate-700 leading-relaxed align-top border-l border-slate-100">${r.acceptable}</td>
+            <td class="py-3.5 px-4 text-slate-600 leading-relaxed align-top border-l border-slate-100">${r.needsWork}</td>
+          </tr>
+        `;
+      });
+
+      html += `</tbody></table>`;
+      container.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 8. MODULE 2: 18-WEEK CURRICULUM FILTERING & RENDERING
+    // =========================================================================
+    function filterWeeks(stage) {
+      currentStageFilter = stage;
+      document.querySelectorAll('.stage-filter-btn').forEach(btn => {
+        btn.className = 'stage-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all';
+      });
+      document.getElementById(`filter-${stage}`).className = 'stage-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy text-white shadow-xs transition-all';
+      renderCurriculumList();
+    }
+
+    function searchCurriculum() {
+      const val = document.getElementById('curriculum-search').value.trim();
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (val.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderCurriculumList();
+    }
+
+    function clearSearch() {
+      document.getElementById('curriculum-search').value = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      renderCurriculumList();
+    }
+
+    function renderCurriculumList() {
+      const keyword = document.getElementById('curriculum-search').value.trim().toLowerCase();
+      const container = document.getElementById('weeks-list-container');
+
+      const filtered = curriculumData.filter(item => {
+        const matchStage = currentStageFilter === 'all' || item.stage === currentStageFilter;
+        const searchableText = `${item.title} ${item.codes} ${item.objective} ${item.hour1Theory} ${item.hour2Practice} ${item.assignmentText}`.toLowerCase();
+        const matchKeyword = !keyword || searchableText.includes(keyword);
+        return matchStage && matchKeyword;
+      });
+
+      document.getElementById('week-count-indicator').textContent = `顯示 ${filtered.length} / 18 週`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-10 text-center border border-slate-200">
+            <i class="fa-solid fa-magnifying-glass text-3xl text-slate-300 mb-3"></i>
+            <p class="text-slate-600 font-semibold">找不到符合「${keyword}」的週次或課綱編碼</p>
+            <button onclick="clearSearch()" class="mt-3 px-4 py-1.5 text-xs bg-navy text-white rounded-lg">清除搜尋條件</button>
+          </div>
+        `;
+        return;
+      }
+
+      let html = '';
+      filtered.forEach((item) => {
+        const isOpen = (item.week === 6 && !keyword) || keyword.length > 0;
+        const milestoneBorder = item.isMilestone ? 'border-amber-400 bg-amber-50/30' : 'border-slate-200 bg-white';
+        const weekBadgeClass = item.isMilestone ? 'bg-amber-600 text-white' : 'bg-navy text-white';
+
+        const toolsBadges = item.tools.map(t => `<span class="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded text-[11px] font-medium"><i class="fa-solid fa-wrench mr-1 text-[10px]"></i>${t}</span>`).join('');
+
+        const jumpButton = item.assignmentId
+          ? `<button onclick="jumpToAssignment('${item.assignmentId}')" class="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-lg shadow-xs transition-all">
+               <i class="fa-solid fa-arrow-up-right-from-square"></i>前往繳交本週作業
+             </button>`
+          : `<span class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 bg-slate-100 text-slate-600 text-xs rounded-lg">
+               <i class="fa-solid fa-check"></i>課堂小組實作與討論紀錄
+             </span>`;
+
+        html += `
+          <div class="rounded-2xl border ${milestoneBorder} shadow-xs overflow-hidden transition-all">
+            <div onclick="toggleWeekCard(${item.week})" class="p-4 sm:p-5 cursor-pointer hover:bg-slate-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-start sm:items-center gap-3.5">
+                <div class="${weekBadgeClass} px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm shrink-0 text-center min-w-[74px]">
+                  第 ${item.week} 週
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="font-bold text-base sm:text-lg text-navy">${item.title}</h3>
+                    ${item.isMilestone ? '<span class="px-2 py-0.5 bg-amber-100 text-amber-800 text-[11px] font-bold rounded-full"><i class="fa-solid fa-flag mr-1"></i>試行／里程碑</span>' : ''}
+                  </div>
+                  <div class="text-xs text-slate-500 mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <span class="font-semibold text-blue-700"><i class="fa-solid fa-tag mr-1"></i>${item.codes}</span>
+                    <span class="hidden md:inline text-slate-300">|</span>
+                    <span>${item.objective}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center justify-end gap-2 shrink-0">
+                <span class="text-xs text-slate-400 font-medium">${isOpen ? '收合詳情' : '展開雙軌教法'}</span>
+                <i id="chevron-week-${item.week}" class="fa-solid fa-chevron-down text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}"></i>
+              </div>
+            </div>
+
+            <div id="body-week-${item.week}" class="${isOpen ? '' : 'hidden'} border-t border-slate-200/80 bg-slate-50/60 p-4 sm:p-6">
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200 shadow-2xs flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between mb-2.5 pb-2 border-b border-slate-100">
+                      <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-navy text-white">
+                        <i class="fa-solid fa-book-open mr-1.5"></i>第 1 小時：教材分析與理論
+                      </span>
+                      <span class="text-xs text-slate-400 font-medium">概念脈絡與迷思診斷</span>
+                    </div>
+                    <div class="mb-3">
+                      <div class="text-xs font-bold text-slate-500 mb-1">核心學習目標：</div>
+                      <p class="text-sm font-semibold text-navy">${item.objective}</p>
+                    </div>
+                    <div>
+                      <div class="text-xs font-bold text-slate-500 mb-1">概念發展與常見迷思重點解析：</div>
+                      <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${item.hour1Theory}</p>
+                    </div>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-blue-800 bg-blue-50/60 px-3 py-2 rounded-lg">
+                    <strong>對應條目：</strong>${item.codes}
+                  </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200 shadow-2xs flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between mb-2.5 pb-2 border-b border-slate-100">
+                      <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-emerald-600 text-white">
+                        <i class="fa-solid fa-hands-holding-circle mr-1.5"></i>第 2 小時：教法實作與活動
+                      </span>
+                      <span class="text-xs text-slate-400 font-medium">教具操作與活動設計</span>
+                    </div>
+                    <div class="mb-3">
+                      <div class="text-xs font-bold text-slate-500 mb-1">課堂實作與教具操作任務：</div>
+                      <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${item.hour2Practice}</p>
+                    </div>
+                    <div class="mb-3">
+                      <div class="text-xs font-bold text-slate-500 mb-1.5">本週使用實體／數位教具：</div>
+                      <div class="flex flex-wrap gap-1.5">${toolsBadges}</div>
+                    </div>
+                  </div>
+                  <div class="mt-3 pt-3 border-t border-slate-100">
+                    <div class="text-xs font-bold text-slate-700">
+                      <i class="fa-solid fa-clipboard-list text-amber-600 mr-1"></i>本週作業與檢核：<span class="font-normal text-slate-600">${item.assignmentText}</span>
+                    </div>
+                    ${jumpButton}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function toggleWeekCard(weekNum) {
+      const body = document.getElementById(`body-week-${weekNum}`);
+      const chevron = document.getElementById(`chevron-week-${weekNum}`);
+      body.classList.toggle('hidden');
+      chevron.classList.toggle('rotate-180');
+    }
+
+    function jumpToAssignment(assignmentId) {
+      switchTab('assignments');
+      const selectEl = document.getElementById('submit-assignment-select');
+      selectEl.value = assignmentId;
+      onSelectAssignmentChange();
+      showToast('已為您定位至該週作業規範與學校平台傳送門！', 'info');
+    }
+
+    // =========================================================================
+    // 9. MODULE 3: ASSIGNMENTS SPECIFICATION & SELF-CHECKLIST (Mode A)
+    // =========================================================================
+    function loadStudentChecklistFromStorage() {
+      try {
+        const saved = localStorage.getItem(STUDENT_CHECKLIST_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            studentCompletedIds = parsed;
+          }
+        }
+      } catch (e) {
+        studentCompletedIds = [];
+      }
+    }
+
+    function toggleAssignmentChecklist(id, event) {
+      if (event) event.stopPropagation();
+      const idx = studentCompletedIds.indexOf(id);
+      if (idx > -1) {
+        studentCompletedIds.splice(idx, 1);
+        showToast('已取消該項作業的自主完成標記。', 'info');
+      } else {
+        studentCompletedIds.push(id);
+        showToast('太棒了！已標記「完成並上傳至學校學習平台」。', 'success');
+      }
+      try {
+        localStorage.setItem(STUDENT_CHECKLIST_KEY, JSON.stringify(studentCompletedIds));
+      } catch (e) {}
+      renderAssignmentsModule();
+    }
+
+    function renderAssignmentsModule() {
+      const listContainer = document.getElementById('student-assignment-list');
+      const selectEl = document.getElementById('submit-assignment-select');
+      const prevSelected = selectEl.value || 'w6';
+
+      let listHtml = '';
+      let selectHtml = '';
+
+      assignmentsList.forEach(item => {
+        const isDone = studentCompletedIds.includes(item.id);
+        const isPilot = item.id === 'w6';
+        selectHtml += `<option value="${item.id}">${item.title}（期限：${item.due}）</option>`;
+
+        const statusBadge = isDone
+          ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800"><i class="fa-solid fa-circle-check mr-1"></i>已自主檢核完成</span>`
+          : `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800"><i class="fa-regular fa-clock mr-1"></i>待上傳至學校平台</span>`;
+
+        listHtml += `
+          <div onclick="selectAssignmentForUpload('${item.id}')" class="bg-white rounded-2xl p-4 sm:p-5 border ${isDone ? 'border-emerald-300 bg-emerald-50/15' : (isPilot ? 'border-amber-400 bg-amber-50/20' : 'border-slate-200')} hover:border-navy/50 shadow-2xs cursor-pointer transition-all">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">${item.category}</span>
+                <h4 class="font-bold text-base text-navy mt-1">${item.title}</h4>
+              </div>
+              ${statusBadge}
+            </div>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">${item.desc}</p>
+            <div class="mt-2.5 text-xs text-slate-700 bg-slate-50 px-3 py-2 rounded-lg border border-slate-200/80">
+              <i class="fa-solid fa-file-lines text-navy mr-1.5"></i><strong>應繳產出規格：</strong>${item.deliverable}
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="text-slate-400"><i class="fa-regular fa-calendar mr-1"></i>建議截止日：${item.due}</span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleAssignmentChecklist('${item.id}', event)" class="px-3 py-1.5 rounded-lg font-bold border transition-colors ${isDone ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}">
+                  <i class="fa-${isDone ? 'solid fa-square-check' : 'regular fa-square'} mr-1"></i>${isDone ? '已在學校平台繳交' : '標記為已繳交'}
+                </button>
+                <button type="button" onclick="event.stopPropagation(); openLmsPortal();" class="px-3 py-1.5 rounded-lg font-bold bg-navy/10 hover:bg-navy hover:text-white text-navy transition-colors">
+                  前往平台 <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-[10px]"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      listContainer.innerHTML = listHtml;
+      selectEl.innerHTML = selectHtml;
+      if (prevSelected && assignmentsList.some(a => a.id === prevSelected)) {
+        selectEl.value = prevSelected;
+      }
+      onSelectAssignmentChange();
+      updateAssignmentKPIs();
+    }
+
+    function updateAssignmentKPIs() {
+      const doneCount = studentCompletedIds.length;
+      const totalCount = assignmentsList.length;
+      const remainCount = totalCount - doneCount;
+
+      document.getElementById('kpi-value-2').textContent = `${doneCount} / ${totalCount} 項`;
+      document.getElementById('kpi-value-3').textContent = `${remainCount} 項`;
+      document.getElementById('badge-pending-count').textContent = remainCount;
+
+      const nextPending = assignmentsList.find(a => !studentCompletedIds.includes(a.id));
+      document.getElementById('kpi-sub-3').textContent = nextPending
+        ? `下一項：${nextPending.title}`
+        : '全學期作業皆已自主檢核完成！';
+    }
+
+    function selectAssignmentForUpload(id) {
+      document.getElementById('submit-assignment-select').value = id;
+      onSelectAssignmentChange();
+    }
+
+    function onSelectAssignmentChange() {
+      const id = document.getElementById('submit-assignment-select').value;
+      const item = assignmentsList.find(a => a.id === id);
+      const detailBox = document.getElementById('selected-assignment-detail');
+      if (item && detailBox) {
+        detailBox.innerHTML = `
+          <div class="p-2.5 rounded-lg bg-blue-50/70 border border-blue-100 space-y-1">
+            <div><strong class="text-navy">配分類別：</strong>${item.category}（期限：${item.due}）</div>
+            <div><strong class="text-navy">應繳規格：</strong>${item.deliverable}</div>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 10. MODULE 4: FORUM & CLASSROOM LIVE TOOLS
+    // =========================================================================
+    function addForumPost(e) {
+      e.preventDefault();
+      const weekTag = document.getElementById('post-week-tag').value;
+      const title = document.getElementById('post-title').value.trim();
+      const content = document.getElementById('post-content').value.trim();
+      if (!title || !content) return;
+
+      const isTeacher = currentRole === 'teacher';
+      forumPosts.unshift({
+        id: 'post-' + Date.now(),
+        weekTag,
+        author: isTeacher ? '王教授（授課教師）' : '林佳穎（師資生）',
+        time: '剛剛',
+        title,
+        content,
+        likes: 1,
+        liked: true,
+        isFeatured: isTeacher,
+        replies: []
+      });
+
+      document.getElementById('post-title').value = '';
+      document.getElementById('post-content').value = '';
+      renderForumPosts();
+      showToast('討論貼文已發佈至迷思診斷牆！', 'success');
+    }
+
+    function filterForum(filterType) {
+      currentForumFilter = filterType;
+      document.querySelectorAll('.forum-filter-btn').forEach(btn => {
+        btn.className = 'forum-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50';
+      });
+      document.getElementById(`forum-filter-${filterType}`).className = 'forum-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-navy text-white';
+      renderForumPosts();
+    }
+
+    function renderForumPosts() {
+      const container = document.getElementById('forum-posts-container');
+      const filtered = currentForumFilter === 'featured'
+        ? forumPosts.filter(p => p.isFeatured)
+        : forumPosts;
+
+      document.getElementById('forum-post-count').textContent = `共 ${filtered.length} 則討論`;
+
+      let html = '';
+      filtered.forEach(post => {
+        const featuredBadge = post.isFeatured
+          ? `<span class="px-2 py-0.5 bg-amber-100 text-amber-800 border border-amber-300 rounded-full text-[11px] font-bold"><i class="fa-solid fa-star mr-1 text-amber-500"></i>教師精選／置頂討論</span>`
+          : '';
+
+        const featureToggleBtn = currentRole === 'teacher'
+          ? `<button onclick="toggleFeaturedPost('${post.id}')" class="text-xs px-2.5 py-1 rounded-lg border ${post.isFeatured ? 'bg-amber-50 border-amber-300 text-amber-800' : 'bg-slate-50 border-slate-200 text-slate-600'} hover:bg-amber-100 font-semibold">
+               <i class="fa-solid fa-star mr-1"></i>${post.isFeatured ? '取消精選' : '標記為教師精選'}
+             </button>`
+          : '';
+
+        let repliesHtml = '';
+        if (post.replies && post.replies.length > 0) {
+          repliesHtml = `<div class="mt-3 pt-3 border-t border-slate-100 space-y-2.5">`;
+          post.replies.forEach(rep => {
+            const boxStyle = rep.isTeacher
+              ? 'bg-emerald-50/70 border-emerald-200 text-emerald-950'
+              : 'bg-slate-50 border-slate-200/80 text-slate-700';
+            const badge = rep.isTeacher
+              ? `<span class="px-1.5 py-0.5 bg-emerald-600 text-white text-[10px] rounded font-bold ml-1.5">教師／助教回應</span>`
+              : '';
+            repliesHtml += `
+              <div class="p-3 rounded-xl border ${boxStyle} text-xs leading-relaxed">
+                <div class="font-bold mb-1">${rep.author}${badge}</div>
+                <p>${rep.text}</p>
+              </div>
+            `;
+          });
+          repliesHtml += `</div>`;
+        }
+
+        html += `
+          <div class="bg-white rounded-2xl shadow-xs border ${post.isFeatured ? 'border-amber-300' : 'border-slate-200'} p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 bg-purple-100 text-purple-800 text-xs font-bold rounded-md">${post.weekTag}</span>
+                ${featuredBadge}
+              </div>
+              <span class="text-xs text-slate-400">${post.author} · ${post.time}</span>
+            </div>
+            <h4 class="font-bold text-base text-navy">${post.title}</h4>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">${post.content}</p>
+
+            ${repliesHtml}
+
+            <div class="mt-3.5 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <button onclick="toggleLikePost('${post.id}')" class="text-xs font-bold flex items-center gap-1 ${post.liked ? 'text-rose-600' : 'text-slate-500 hover:text-rose-600'}">
+                  <i class="fa-${post.liked ? 'solid' : 'regular'} fa-heart"></i>共鳴 (${post.likes})
+                </button>
+                ${featureToggleBtn}
+              </div>
+              <div class="flex items-center gap-1.5 flex-grow sm:flex-grow-0">
+                <input type="text" id="reply-input-${post.id}" placeholder="輸入回饋或診斷建議..." class="px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-navy w-full sm:w-56" />
+                <button onclick="submitReply('${post.id}')" class="px-3 py-1.5 bg-slate-800 hover:bg-navy text-white text-xs font-bold rounded-lg shrink-0">
+                  回覆
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function toggleLikePost(postId) {
+      const post = forumPosts.find(p => p.id === postId);
+      if (!post) return;
+      post.liked = !post.liked;
+      post.likes += post.liked ? 1 : -1;
+      renderForumPosts();
+    }
+
+    function toggleFeaturedPost(postId) {
+      const post = forumPosts.find(p => p.id === postId);
+      if (!post) return;
+      post.isFeatured = !post.isFeatured;
+      renderForumPosts();
+      showToast(post.isFeatured ? '已標記為【教師精選解答】！' : '已取消精選標記。', 'info');
+    }
+
+    function submitReply(postId) {
+      const input = document.getElementById(`reply-input-${postId}`);
+      const text = input.value.trim();
+      if (!text) return;
+      const post = forumPosts.find(p => p.id === postId);
+      if (!post) return;
+
+      const isTeacher = currentRole === 'teacher';
+      post.replies.push({
+        author: isTeacher ? '王教授（授課教師）' : '林佳穎（師資生）',
+        isTeacher,
+        text
+      });
+      renderForumPosts();
+      showToast('已送出回覆！', 'success');
+    }
+
+    // Live Poll Functions
+    function changePollQuestion() {
+      renderLivePoll();
+    }
+
+    function renderLivePoll() {
+      const idx = parseInt(document.getElementById('poll-selector').value, 10) || 0;
+      const poll = livePollsData[idx];
+      document.getElementById('poll-question-text').textContent = poll.question;
+
+      const totalVotes = poll.options.reduce((sum, opt) => sum + opt.votes, 0);
+      document.getElementById('poll-total-votes').textContent = `目前總投票數：${totalVotes} 票`;
+
+      let html = '';
+      poll.options.forEach((opt, optIdx) => {
+        const pct = totalVotes > 0 ? Math.round((opt.votes / totalVotes) * 100) : 0;
+        const isVoted = poll.votedIndex === optIdx;
+        html += `
+          <button onclick="castPollVote(${idx}, ${optIdx})" class="w-full text-left p-2.5 rounded-xl border ${isVoted ? 'border-purple-500 bg-purple-50/70' : 'border-slate-200 bg-slate-50/50 hover:bg-slate-100'} transition-all relative overflow-hidden">
+            <div class="relative z-10 flex items-center justify-between gap-2 text-xs">
+              <span class="font-semibold text-slate-800">${opt.text}</span>
+              <span class="font-black text-navy shrink-0">${pct}% (${opt.votes})</span>
+            </div>
+            <div class="mt-1.5 w-full bg-slate-200/70 rounded-full h-1.5 overflow-hidden">
+              <div class="${isVoted ? 'bg-purple-600' : 'bg-navy'} h-1.5 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+          </button>
+        `;
+      });
+      document.getElementById('poll-options-container').innerHTML = html;
+    }
+
+    function castPollVote(pollIdx, optIdx) {
+      const poll = livePollsData[pollIdx];
+      if (poll.votedIndex !== null) {
+        poll.options[poll.votedIndex].votes--;
+      }
+      poll.votedIndex = optIdx;
+      poll.options[optIdx].votes++;
+      renderLivePoll();
+      showToast('已記錄您的課堂即時投票！', 'success');
+    }
+
+    function resetPollVotes() {
+      const idx = parseInt(document.getElementById('poll-selector').value, 10) || 0;
+      const poll = livePollsData[idx];
+      poll.options.forEach(o => (o.votes = 0));
+      poll.votedIndex = null;
+      renderLivePoll();
+      showToast('已歸零本題票數，可重新開放全班投票。', 'info');
+    }
+
+    // Timer Functions
+    function updateTimerDisplay() {
+      const mins = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+      const secs = (timerSeconds % 60).toString().padStart(2, '0');
+      const display = document.getElementById('timer-display');
+      display.textContent = `${mins}:${secs}`;
+      if (timerSeconds <= 60) {
+        display.className = 'text-4xl sm:text-5xl font-black tracking-wider font-mono text-rose-400 my-2';
+      } else {
+        display.className = 'text-4xl sm:text-5xl font-black tracking-wider font-mono text-amber-400 my-2';
+      }
+    }
+
+    function startTimer() {
+      if (isTimerRunning) return;
+      isTimerRunning = true;
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          updateTimerDisplay();
+        } else {
+          pauseTimer();
+          showToast('時間到！請試教組別進行總結或切換回饋階段。', 'info');
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      isTimerRunning = false;
+      clearInterval(timerInterval);
+    }
+
+    function setTimerPreset(minutes, label) {
+      pauseTimer();
+      timerSeconds = minutes * 60;
+      document.getElementById('timer-mode-label').textContent = label;
+      updateTimerDisplay();
+    }
+
+    // Group Randomizer
+    function drawGroupOrder() {
+      const groups = [
+        '第 1 組（三年級分數）',
+        '第 2 組（四年級幾何）',
+        '第 3 組（四年級小數）',
+        '第 4 組（二年級加減）',
+        '第 5 組（五年級面積）',
+        '第 6 組（六年級比例）',
+        '第 7 組（三年級位值）',
+        '第 8 組（五年級代數）'
+      ];
+      for (let i = groups.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [groups[i], groups[j]] = [groups[j], groups[i]];
+      }
+      const w17 = groups.slice(0, 4).map((g, idx) => `順位 ${idx + 1}：${g}`).join('<br>');
+      const w18 = groups.slice(4, 8).map((g, idx) => `順位 ${idx + 5}：${g}`).join('<br>');
+
+      document.getElementById('group-draw-result').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="p-2.5 bg-white rounded-lg border border-amber-200">
+            <div class="font-bold text-amber-800 mb-1">【W17 微型試教一】</div>
+            <div>${w17}</div>
+          </div>
+          <div class="p-2.5 bg-white rounded-lg border border-emerald-200">
+            <div class="font-bold text-emerald-800 mb-1">【W18 微型試教二】</div>
+            <div>${w18}</div>
+          </div>
+        </div>
+      `;
+      showToast('已完成 8 組試教發表順位隨機抽籤！', 'success');
+    }
+
+    // Curriculum Code Lookup
+    function quickLookup(code) {
+      document.getElementById('code-lookup-input').value = code;
+      lookupCurriculumCode();
+    }
+
+    function lookupCurriculumCode() {
+      const raw = document.getElementById('code-lookup-input').value.trim().toUpperCase();
+      const resultBox = document.getElementById('code-lookup-result');
+      if (!raw) return;
+
+      const entry = curriculumCodesDict[raw];
+      if (entry) {
+        resultBox.innerHTML = `
+          <div class="font-bold text-navy text-sm mb-1">${raw} ｜ ${entry.grade}・${entry.axis}</div>
+          <p class="text-slate-700">${entry.desc}</p>
+        `;
+      } else {
+        resultBox.innerHTML = `
+          <div class="font-bold text-amber-800 mb-1">查無「${raw}」內建詳細條文</div>
+          <p class="text-slate-600">編碼提示：首碼 <strong>N</strong>=數與量、<strong>S</strong>=空間與形狀、<strong>R</strong>=關係、<strong>D</strong>=資料與不確定性；第二碼為年級（1–6）。完整條文請至「5. 參考資料與下載中心」開啟官方領綱。</p>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 11. MODULE 5 & MODE A CONFIG: CLOUD DRIVE + SCHOOL LMS PORTAL
+    // =========================================================================
+    const CLOUD_STORAGE_KEY = 'elem_math_pedagogy_cloud_v2';
+
+    const templateStructurePreviews = {
+      'cloud-1': `
+        <h3 style="color:#1E3A5F;font-size:16pt;font-weight:bold;border-bottom:2px solid #1E3A5F;padding-bottom:6px;margin-bottom:12px;">《國小數學教材教法 18 週課程大綱（修訂版）》結構預覽</h3>
+        <p style="margin-bottom:10px;"><strong>壹、五大核心課程目標：</strong>掌握課綱脈絡、診斷迷思概念、善用多元表徵、設計素養教案、實踐教學省思。</p>
+        <p style="margin-bottom:10px;"><strong>貳、三階段架構與每週兩小時節奏：</strong>第 1 小時【教材分析與理論】＋第 2 小時【教法實作與活動】；第 9 週教案寫作工作坊取代期中考。</p>
+        <p style="margin-bottom:10px;"><strong>參、18 週完整進度對照表：</strong>涵蓋十二年國教 N、S、R、D 四大領域條目編碼與每週檢核作業。</p>
+        <p style="margin-bottom:0;"><strong>肆、多元評量配分與 Rubrics 規準：</strong>課堂實作 15% ＋ 每週作業 15% ＋ 期中教案 20% ＋ 微型試教與互評 30% ＋ 期末教學檔案 20%。</p>
+      `,
+      'cloud-2': `
+        <h3 style="color:#1E3A5F;font-size:16pt;font-weight:bold;border-bottom:2px solid #1E3A5F;padding-bottom:6px;margin-bottom:12px;">《素養導向教案空白格式（Word / Google Docs 範本）》結構預覽</h3>
+        <table style="width:100%;border-collapse:collapse;margin-bottom:12px;font-size:13px;">
+          <tr><td style="border:1px solid #CBD5E1;padding:8px;background:#F8FAFC;font-weight:bold;width:28%;">基本資料欄</td><td style="border:1px solid #CBD5E1;padding:8px;">單元名稱、適用年級／節次（40分鐘）、設計者學號姓名、參考版本（康軒／南一／翰林）</td></tr>
+          <tr><td style="border:1px solid #CBD5E1;padding:8px;background:#F8FAFC;font-weight:bold;">壹、課綱與教材分析 (25%)</td><td style="border:1px solid #CBD5E1;padding:8px;">領綱核心素養、學習表現與學習內容雙向編碼、概念發展脈絡、學童常見迷思突破策略、具體學習目標</td></tr>
+          <tr><td style="border:1px solid #CBD5E1;padding:8px;background:#F8FAFC;font-weight:bold;">貳、教學活動與表徵 (55%)</td><td style="border:1px solid #CBD5E1;padding:8px;">【情境導入 5'】→【概念建構（具體→圖像→符號 CPA 轉換）22'】→【統整與診斷評量 13'】，含預設學生錯誤回應與提問鷹架</td></tr>
+          <tr><td style="border:1px solid #CBD5E1;padding:8px;background:#F8FAFC;font-weight:bold;">參、學習單附件 (20%)</td><td style="border:1px solid #CBD5E1;padding:8px;">情境探索任務 ＋ 1–2 題具迷思診斷價值之概念題</td></tr>
+        </table>
+      `,
+      'cloud-3': `
+        <h3 style="color:#1E3A5F;font-size:16pt;font-weight:bold;border-bottom:2px solid #1E3A5F;padding-bottom:6px;margin-bottom:12px;">《微型試教同儕觀課互評表》結構預覽</h3>
+        <p style="margin-bottom:10px;"><strong>一、觀課基本紀錄：</strong>試教組別、試教年級與單元、對應課綱編碼、實際試教計時（目標 12–15 分鐘）。</p>
+        <p style="margin-bottom:10px;"><strong>二、規準指標檢核（優良 85–100 / 尚可 70–84 / 待改進 69↓）：</strong></p>
+        <ul style="list-style:disc;padding-left:20px;margin-bottom:10px;">
+          <li><strong>數學語言與概念正確性（30%）：</strong>專有名詞精確、無概念口誤、清楚闡釋算理。</li>
+          <li><strong>教具操作與課室互動（30%）：</strong>教具／數位工具流暢清晰、善用追問引導學生發表並捕捉迷思。</li>
+          <li><strong>教學節奏與時間掌控（20%）：</strong>起承轉合明確、核心建構與小結完整。</li>
+        </ul>
+        <p style="margin-bottom:0;"><strong>三、質性回饋欄位：</strong>★ 最值得學習的「教學亮點」 ＋ ▲ 給試教者的「具體修正建議」。</p>
+      `,
+      'cloud-4': `
+        <h3 style="color:#1E3A5F;font-size:16pt;font-weight:bold;border-bottom:2px solid #1E3A5F;padding-bottom:6px;margin-bottom:12px;">《期末完整教學檔案檢核清單與省思引導單》結構預覽</h3>
+        <p style="margin-bottom:10px;"><strong>壹、五大必備檔案檢核項目：</strong>(1) 封面與目錄、(2) 依據試教回饋修正後之最終版教案、(3) 教案修訂前後對照表、(4) 自製教具／學習單照片或 GeoGebra 截圖、(5) 深度教學省思報告（800–1200 字）。</p>
+        <p style="margin-bottom:10px;"><strong>貳、教案修訂前後對照表：</strong>比較「試教前原設計」與「試教後修正內容」，並說明調整之教育理論依據。</p>
+        <p style="margin-bottom:0;"><strong>參、深度教學省思引導三問：</strong>數學語言精確度省思、學童迷思處理鷹架省思、全學期九大主軸統整收穫。</p>
+      `
+    };
+
+    const defaultCloudConfig = {
+      lmsPortal: {
+        platform: 'Moodle / TronClass / Google Classroom',
+        title: '貴校數位學習平台（LMS）作業繳交與成績查詢專區',
+        url: 'https://classroom.google.com/c/elementary-math-pedagogy',
+        desc: '本課程所有正式作業檔案（含每週單元任務、期中素養教案與期末完整教學檔案）均統一上傳至學校數位學習平台進行收件、防抄襲比對與 Rubrics 正式計分。',
+        isPlaceholder: true
+      },
+      masterFolder: {
+        title: '全學期課程雲端硬碟總資料夾（Google Drive / OneDrive）',
+        url: 'https://drive.google.com/drive/folders/115-elementary-math-pedagogy-shared',
+        desc: '彙整本學期 18 週教材分析簡報、三大版本教科書對照表、官方領綱 PDF 及歷屆優良教案範例。點擊右側按鈕即可前往雲端資料夾檢視或下載最新檔案。',
+        isPlaceholder: true
+      },
+      cards: [
+        {
+          id: 'cloud-1',
+          platform: 'Google Drive',
+          title: '《國小數學教材教法 18 週課程大綱（修訂版）》',
+          url: 'https://drive.google.com/file/d/placeholder-syllabus-18weeks',
+          updatedAt: '2026/12/06',
+          desc: '全學期課程目標、三階段推進架構、18 週理論與實務雙軌進度表及完整 Rubrics 評分規準。',
+          hasPreview: true,
+          isPlaceholder: true
+        },
+        {
+          id: 'cloud-2',
+          platform: '雲端文件 (Docs)',
+          title: '《素養導向教案空白格式（Word / Google Docs 範本）》',
+          url: 'https://docs.google.com/document/d/placeholder-lesson-plan-template',
+          updatedAt: '2026/12/06',
+          desc: '適用第 8–9 週期中教案與第 16 週試教定稿；可直接於 Google 文件「建立副本」或下載為 .docx 編輯。',
+          hasPreview: true,
+          isPlaceholder: true
+        },
+        {
+          id: 'cloud-3',
+          platform: 'Google Drive',
+          title: '《微型試教同儕觀課互評表》',
+          url: 'https://drive.google.com/file/d/placeholder-peer-evaluation-sheet',
+          updatedAt: '2026/12/06',
+          desc: '適用第 17–18 週現場微型試教觀課（佔總成績 5%），對齊數學語言、教具互動與時間掌控三大向度。',
+          hasPreview: true,
+          isPlaceholder: true
+        },
+        {
+          id: 'cloud-4',
+          platform: 'Google Drive',
+          title: '《期末完整教學檔案檢核清單與省思引導單》',
+          url: 'https://drive.google.com/file/d/placeholder-final-portfolio-guide',
+          updatedAt: '2026/12/06',
+          desc: '適用第 18 週期末教學檔案彙整（佔 20%），含終版教案修訂對照表與深度省思撰寫引導。',
+          hasPreview: true,
+          isPlaceholder: true
+        },
+        {
+          id: 'cloud-5',
+          platform: '官方課綱資源',
+          title: '《十二年國教國小數學領域課程綱要（官方領綱與手冊）》',
+          url: 'https://www.naer.edu.tw/PageSyllabus?fid=52',
+          updatedAt: '2026/09/01',
+          desc: '國家教育研究院官方數學領綱 PDF 與課程手冊，供第 1 週課綱尋寶及全學期編碼查詢使用。',
+          hasPreview: false,
+          isPlaceholder: false
+        },
+        {
+          id: 'cloud-6',
+          platform: '數位互動教具',
+          title: '《數位互動教具與教材資源懶人包（GeoGebra / Mathigon / 因材網）》',
+          url: 'https://polypad.amplify.com/p',
+          updatedAt: '2026/10/15',
+          desc: '彙整虛擬分數板、十進位積木、GeoGebra 幾何動態畫板與教育部因材網知識結構診斷平台。',
+          hasPreview: false,
+          isPlaceholder: false
+        }
+      ]
+    };
+
+    let cloudConfig = JSON.parse(JSON.stringify(defaultCloudConfig));
+
+    function loadCloudConfigFromStorage() {
+      try {
+        const saved = localStorage.getItem(CLOUD_STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.masterFolder && Array.isArray(parsed.cards)) {
+            if (!parsed.lmsPortal) {
+              parsed.lmsPortal = JSON.parse(JSON.stringify(defaultCloudConfig.lmsPortal));
+            }
+            cloudConfig = parsed;
+          }
+        }
+      } catch (e) {
+        console.warn('讀取設定失敗，使用預設值', e);
+      }
+    }
+
+    function persistCloudConfig() {
+      try {
+        localStorage.setItem(CLOUD_STORAGE_KEY, JSON.stringify(cloudConfig));
+      } catch (e) {
+        console.warn('儲存設定至 localStorage 失敗', e);
+      }
+    }
+
+    // LMS Portal Functions (Mode A)
+    function renderLmsPortalBanner() {
+      const lms = cloudConfig.lmsPortal;
+      document.getElementById('lms-platform-badge').textContent = lms.platform;
+      document.getElementById('lms-portal-title').textContent = lms.title;
+      document.getElementById('lms-portal-desc').textContent = lms.desc;
+      document.getElementById('lms-portal-url-display').innerHTML = `<i class="fa-solid fa-link mr-1.5"></i><span>${lms.url}</span>`;
+    }
+
+    function openLmsPortal() {
+      const url = cloudConfig.lmsPortal.url;
+      if (!url || url.includes('elementary-math-pedagogy')) {
+        showToast('提示：目前為預設範例網址，請教師切換至「教師／助教後台」設定貴校 Moodle / TronClass / Google Classroom 實際課程網址！', 'info');
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function openSelectedAssignmentInLms() {
+      const id = document.getElementById('submit-assignment-select').value;
+      const item = assignmentsList.find(a => a.id === id);
+      const targetUrl = (item && item.lmsUrl) ? item.lmsUrl : cloudConfig.lmsPortal.url;
+      if (!targetUrl || targetUrl.includes('elementary-math-pedagogy')) {
+        showToast('即將開啟學校學習平台（請於「教師後台」設定貴校實際作業區網址）', 'info');
+      }
+      window.open(targetUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function openLmsConfigModal() {
+      const lms = cloudConfig.lmsPortal;
+      document.getElementById('input-lms-platform').value = lms.platform;
+      document.getElementById('input-lms-title').value = lms.title;
+      document.getElementById('input-lms-url').value = lms.url;
+      document.getElementById('input-lms-desc').value = lms.desc;
+      document.getElementById('lms-config-modal').classList.remove('hidden');
+    }
+
+    function closeLmsConfigModal() {
+      document.getElementById('lms-config-modal').classList.add('hidden');
+    }
+
+    function saveLmsConfig(e) {
+      e.preventDefault();
+      cloudConfig.lmsPortal.platform = document.getElementById('input-lms-platform').value;
+      cloudConfig.lmsPortal.title = document.getElementById('input-lms-title').value.trim();
+      cloudConfig.lmsPortal.url = document.getElementById('input-lms-url').value.trim();
+      cloudConfig.lmsPortal.desc = document.getElementById('input-lms-desc').value.trim();
+      cloudConfig.lmsPortal.isPlaceholder = false;
+      persistCloudConfig();
+      renderLmsPortalBanner();
+      closeLmsConfigModal();
+      showToast('已更新學校數位學習平台（LMS）收件網址設定！', 'success');
+    }
+
+    // Master Cloud Folder Functions
+    function renderMasterCloudFolder() {
+      const mf = cloudConfig.masterFolder;
+      document.getElementById('master-folder-title').textContent = mf.title;
+      document.getElementById('master-folder-desc').textContent = mf.desc;
+      document.getElementById('master-folder-url-display').innerHTML = `<i class="fa-solid fa-link mr-1.5"></i><span>${mf.url}</span>`;
+    }
+
+    function openMasterCloudFolder() {
+      const url = cloudConfig.masterFolder.url;
+      if (!url || url.includes('115-elementary-math-pedagogy-shared')) {
+        showToast('提示：目前為預設範例網址，請教師切換至「教師／助教後台」設定實際 Google Drive 共享連結！', 'info');
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function openMasterFolderModal() {
+      document.getElementById('input-master-title').value = cloudConfig.masterFolder.title;
+      document.getElementById('input-master-url').value = cloudConfig.masterFolder.url;
+      document.getElementById('input-master-desc').value = cloudConfig.masterFolder.desc;
+      document.getElementById('master-folder-modal').classList.remove('hidden');
+    }
+
+    function closeMasterFolderModal() {
+      document.getElementById('master-folder-modal').classList.add('hidden');
+    }
+
+    function saveMasterFolderConfig(e) {
+      e.preventDefault();
+      cloudConfig.masterFolder.title = document.getElementById('input-master-title').value.trim();
+      cloudConfig.masterFolder.url = document.getElementById('input-master-url').value.trim();
+      cloudConfig.masterFolder.desc = document.getElementById('input-master-desc').value.trim();
+      cloudConfig.masterFolder.isPlaceholder = false;
+      persistCloudConfig();
+      renderMasterCloudFolder();
+      closeMasterFolderModal();
+      showToast('已更新「全學期課程雲端硬碟總資料夾」連結！', 'success');
+    }
+
+    // Cloud Resource Cards Functions
+    function renderCloudResourceCards() {
+      const grid = document.getElementById('cloud-resources-grid');
+      if (!grid) return;
+
+      let html = '';
+      cloudConfig.cards.forEach(card => {
+        let badgeStyle = 'bg-blue-100 text-blue-800';
+        let badgeIcon = 'fa-brands fa-google-drive';
+        if (card.platform.includes('Docs') || card.platform.includes('雲端文件')) {
+          badgeStyle = 'bg-indigo-100 text-indigo-800';
+          badgeIcon = 'fa-solid fa-file-lines';
+        } else if (card.platform.includes('官方')) {
+          badgeStyle = 'bg-amber-100 text-amber-800';
+          badgeIcon = 'fa-solid fa-landmark';
+        } else if (card.platform.includes('數位')) {
+          badgeStyle = 'bg-emerald-100 text-emerald-800';
+          badgeIcon = 'fa-solid fa-cubes';
+        }
+
+        const previewBtn = card.hasPreview && templateStructurePreviews[card.id]
+          ? `<button onclick="openTemplatePreview('${card.id}')" class="px-3 py-1.5 text-xs font-bold text-navy bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors flex items-center gap-1.5">
+               <i class="fa-regular fa-eye"></i>範本結構預覽
+             </button>`
+          : '';
+
+        const teacherControls = currentRole === 'teacher'
+          ? `<div class="mt-3 pt-2.5 border-t border-dashed border-slate-200 flex items-center justify-between gap-2">
+               <button onclick="openCloudCardModal('${card.id}')" class="px-2.5 py-1 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold rounded-lg flex items-center gap-1">
+                 <i class="fa-solid fa-pen-to-square"></i>編輯雲端連結
+               </button>
+               <button onclick="deleteCloudCard('${card.id}')" class="px-2 py-1 text-slate-400 hover:text-red-600 text-xs" title="刪除此資源卡片">
+                 <i class="fa-solid fa-trash-can"></i>
+               </button>
+             </div>`
+          : '';
+
+        html += `
+          <div class="p-5 rounded-2xl bg-slate-50/70 border border-slate-200 hover:border-navy/50 shadow-2xs flex flex-col justify-between transition-all">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold ${badgeStyle} inline-flex items-center gap-1.5">
+                  <i class="${badgeIcon}"></i>${card.platform}
+                </span>
+                <span class="text-[11px] text-slate-400 font-medium">更新：${card.updatedAt}</span>
+              </div>
+              <h4 class="font-bold text-base text-navy leading-snug">${card.title}</h4>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">${card.desc}</p>
+            </div>
+
+            <div class="mt-5 pt-3.5 border-t border-slate-200/80">
+              <div class="flex flex-wrap items-center justify-end gap-2">
+                ${previewBtn}
+                <button onclick="openSingleCloudCard('${card.id}')" class="px-3.5 py-1.5 text-xs font-bold text-white bg-navy hover:bg-navy-light rounded-lg shadow-2xs transition-colors flex items-center gap-1.5">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>開啟雲端連結
+                </button>
+              </div>
+              ${teacherControls}
+            </div>
+          </div>
+        `;
+      });
+
+      grid.innerHTML = html;
+    }
+
+    function openSingleCloudCard(cardId) {
+      const card = cloudConfig.cards.find(c => c.id === cardId);
+      if (!card) return;
+      if (card.url.includes('placeholder-')) {
+        showToast('提示：此項目尚為預設範例連結，請教師於「教師／助教後台」貼上實際 Google Drive 共享網址！', 'info');
+      }
+      window.open(card.url, '_blank', 'noopener,noreferrer');
+    }
+
+    function openTemplatePreview(cardId) {
+      const card = cloudConfig.cards.find(c => c.id === cardId);
+      const htmlBody = templateStructurePreviews[cardId];
+      if (!card || !htmlBody) return;
+
+      document.getElementById('preview-modal-title').textContent = card.title;
+      document.getElementById('preview-modal-body').innerHTML = htmlBody;
+      document.getElementById('preview-modal-open-cloud-btn').onclick = () => openSingleCloudCard(card.id);
+      document.getElementById('template-preview-modal').classList.remove('hidden');
+    }
+
+    function closeTemplatePreview() {
+      document.getElementById('template-preview-modal').classList.add('hidden');
+    }
+
+    function openCloudCardModal(cardId) {
+      if (cardId) {
+        const card = cloudConfig.cards.find(c => c.id === cardId);
+        if (!card) return;
+        document.getElementById('cloud-card-modal-heading').textContent = '編輯雲端硬碟資源連結';
+        document.getElementById('edit-card-id').value = card.id;
+        document.getElementById('edit-card-platform').value = card.platform;
+        document.getElementById('edit-card-updated').value = card.updatedAt;
+        document.getElementById('edit-card-title').value = card.title;
+        document.getElementById('edit-card-url').value = card.url;
+        document.getElementById('edit-card-desc').value = card.desc;
+      } else {
+        document.getElementById('cloud-card-modal-heading').textContent = '新增雲端硬碟資源卡片';
+        document.getElementById('edit-card-id').value = '';
+        document.getElementById('edit-card-platform').value = 'Google Drive';
+        document.getElementById('edit-card-updated').value = '2026/12/06';
+        document.getElementById('edit-card-title').value = '';
+        document.getElementById('edit-card-url').value = '';
+        document.getElementById('edit-card-desc').value = '';
+      }
+      document.getElementById('cloud-card-modal').classList.remove('hidden');
+    }
+
+    function closeCloudCardModal() {
+      document.getElementById('cloud-card-modal').classList.add('hidden');
+    }
+
+    function saveCloudCardConfig(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-card-id').value;
+      const platform = document.getElementById('edit-card-platform').value;
+      const updatedAt = document.getElementById('edit-card-updated').value.trim() || '2026/12/06';
+      const title = document.getElementById('edit-card-title').value.trim();
+      const url = document.getElementById('edit-card-url').value.trim();
+      const desc = document.getElementById('edit-card-desc').value.trim();
+
+      if (id) {
+        const card = cloudConfig.cards.find(c => c.id === id);
+        if (card) {
+          card.platform = platform;
+          card.updatedAt = updatedAt;
+          card.title = title;
+          card.url = url;
+          card.desc = desc;
+          card.isPlaceholder = false;
+        }
+        showToast('已更新雲端資源連結與說明！', 'success');
+      } else {
+        cloudConfig.cards.push({
+          id: 'cloud-' + Date.now(),
+          platform,
+          title,
+          url,
+          updatedAt,
+          desc,
+          hasPreview: false,
+          isPlaceholder: false
+        });
+        showToast('已新增雲端資源卡片！', 'success');
+      }
+
+      persistCloudConfig();
+      renderCloudResourceCards();
+      closeCloudCardModal();
+    }
+
+    function deleteCloudCard(cardId) {
+      cloudConfig.cards = cloudConfig.cards.filter(c => c.id !== cardId);
+      persistCloudConfig();
+      renderCloudResourceCards();
+      showToast('已刪除該張雲端資源卡片。', 'info');
+    }
+
+    function exportCloudConfigJson() {
+      const dataStr = JSON.stringify(cloudConfig, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = '國小數學教材教法_雲端與平台設定備份.json';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('已匯出課程平台與雲端連結設定檔（JSON）！', 'success');
+    }
+
+    function importCloudConfigJson(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (evt) {
+        try {
+          const parsed = JSON.parse(evt.target.result);
+          if (parsed && parsed.masterFolder && Array.isArray(parsed.cards)) {
+            if (!parsed.lmsPortal) {
+              parsed.lmsPortal = JSON.parse(JSON.stringify(defaultCloudConfig.lmsPortal));
+            }
+            cloudConfig = parsed;
+            persistCloudConfig();
+            renderLmsPortalBanner();
+            renderMasterCloudFolder();
+            renderCloudResourceCards();
+            showToast('成功匯入課程平台與雲端連結設定檔！', 'success');
+          } else {
+            showToast('JSON 格式不符，請確認為本平台匯出之設定檔。', 'error');
+          }
+        } catch (err) {
+          showToast('讀取 JSON 檔案失敗，請檢查檔案內容。', 'error');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    // =========================================================================
+    // 12. CUSTOM TOAST NOTIFICATION
+    // =========================================================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+
+      let bgClass = 'bg-navy text-white border-slate-700';
+      let icon = 'fa-circle-info text-amber-400';
+      if (type === 'success') {
+        bgClass = 'bg-emerald-800 text-white border-emerald-600';
+        icon = 'fa-circle-check text-emerald-300';
+      } else if (type === 'error') {
+        bgClass = 'bg-rose-800 text-white border-rose-600';
+        icon = 'fa-circle-exclamation text-rose-300';
+      }
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium max-w-md fade-in ${bgClass}`;
+      toast.innerHTML = `<i class="fa-solid ${icon} text-base shrink-0"></i><span>${message}</span>`;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+  </script>
+</body>
+</html>
