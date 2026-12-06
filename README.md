@@ -32,3 +32,19 @@ GitHub Pages 靜態網站：https://chancey58-spec.github.io/math-pedagogy/
 
 - 本網站是靜態網頁，不保存任何留言或作業。討論與繳交一律在學校平台進行。
 - 「課堂舉手計票」只在開啟網頁的那台電腦記錄票數，適合教師投影時使用。
+
+## 流量統計（授課教師設定）
+
+統計程式集中在 `analytics.js`，所有頁面都會載入它。打開檔案，在最上面兩個欄位擇一填寫：
+
+- `GOATCOUNTER_CODE`（建議）：到 https://www.goatcounter.com/signup 免費註冊，填註冊時取的代碼。不使用 Cookie，不需要隱私同意橫幅。可和校長網站共用同一個代碼。
+- `GA_MEASUREMENT_ID`：Google Analytics 4 的評估 ID（`G-` 開頭）。
+
+兩欄都留空時不會統計，也不會載入任何外部程式。
+
+## 搜尋引擎設定
+
+- 每頁 `<head>` 有標題、描述、canonical 與 Open Graph（分享到 LINE、Facebook 時的預覽卡）。預覽圖是 `og-image.jpg`（1200×630）。
+- `sitemap.xml` 列出公開頁面，新增頁面時在這裡加一筆。
+- 搜尋引擎只讀網域根目錄的 `robots.txt`，它在 `chancey58-spec.github.io` repo，裡面已加上本站 sitemap 的位置。
+- Google Search Console 若已驗證 `https://chancey58-spec.github.io/`，本站也在同一個資源內，可在「Sitemap」提交 `math-pedagogy/sitemap.xml`。
