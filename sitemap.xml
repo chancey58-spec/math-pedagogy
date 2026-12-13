@@ -3,6 +3,12 @@
      搜尋引擎是從 https://chancey58-spec.github.io/robots.txt（校長網站 repo）找到這個檔案。 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://chancey58-spec.github.io/math-pedagogy/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://chancey58-spec.github.io/math-pedagogy/place-value/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://chancey58-spec.github.io/math-pedagogy/place-value/worksheet.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://chancey58-spec.github.io/math-pedagogy/add-sub/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://chancey58-spec.github.io/math-pedagogy/add-sub/worksheet.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://chancey58-spec.github.io/math-pedagogy/mult-div/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://chancey58-spec.github.io/math-pedagogy/mult-div/worksheet.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://chancey58-spec.github.io/math-pedagogy/fraction/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://chancey58-spec.github.io/math-pedagogy/fraction/worksheet.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://chancey58-spec.github.io/math-pedagogy/fraction-ops/</loc><lastmod>2026-12-13</lastmod></url>
