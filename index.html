@@ -56,8 +56,8 @@
   ]
 }
 </script>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 版面樣式：預先建好的 Tailwind CSS（改了 class 後需重新產生，見 README） -->
+  <link rel="stylesheet" href="assets/site.css" />
   <!-- Google Fonts: Noto Sans TC & Noto Serif TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -65,34 +65,6 @@
   <!-- Font Awesome 6 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            navy: {
-              DEFAULT: '#1E3A5F',
-              light: '#2B5082',
-              dark: '#132640',
-            },
-            ivory: '#F8FAFC',
-            amberwarm: {
-              DEFAULT: '#D97706',
-              light: '#FEF3C7',
-            },
-            emeraldaccent: {
-              DEFAULT: '#059669',
-              light: '#D1FAE5',
-            }
-          },
-          fontFamily: {
-            sans: ['"Noto Sans TC"', 'sans-serif'],
-            serif: ['"Noto Serif TC"', 'serif'],
-          }
-        }
-      }
-    };
-  </script>
 
   <style>
     body {
@@ -479,7 +451,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="text-lg font-bold text-navy serif-title">全學期 9 項作業規範與個人進度檢核表</h3>
-              <p class="text-xs text-slate-500 mt-0.5">勾選「我已在學校平台繳交」可記錄個人完成進度（含 W6 分數試行作業）。</p>
+              <p class="text-xs text-slate-500 mt-0.5">勾選「我已在學校平台繳交」可記錄個人完成進度。</p>
             </div>
             <button onclick="switchTab('overview')" class="text-xs font-bold text-navy bg-slate-200/70 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition-colors">
               <i class="fa-solid fa-scale-balanced mr-1 text-amber-600"></i>對照 Rubrics 評分規準
@@ -578,7 +550,7 @@
               </select>
             </div>
             <h4 id="poll-question-text" class="font-bold text-sm sm:text-base text-navy mb-3 leading-snug">
-              【W6 分數試行】一盒巧克力有 12 顆，小美吃了 1/3 盒，學童卻回答「1/4 盒」。請問學童最可能卡在哪個認知關卡？
+              【W6 分數】一盒巧克力有 12 顆，小美吃了 1/3 盒，學童卻回答「1/4 盒」。請問學童最可能卡在哪個認知關卡？
             </h4>
             <p class="text-[11px] text-slate-500 mb-2 leading-relaxed">課堂上由教師投影：請全班舉手，每舉一隻手就點一下選項加 1 票。</p>
             <div id="poll-options-container" class="space-y-2.5"></div>
@@ -852,8 +824,8 @@
       {
         week: 6,
         stage: 'stage2',
-        stageLabel: '第二階段：九大主軸（試行重點單元）',
-        title: '分數（一）：意義與等值【試行單元】',
+        stageLabel: '第二階段：九大主軸',
+        title: '分數（一）：意義與等值',
         codes: 'N-2-10、N-3-9、N-4-5、N-4-6',
         objective: '說明單位量、等分與等值分數，辨識「連續量 vs. 離散量」分數迷思',
         hour1Theory: '剖析分數的多重意義（部分－全體、測量、商、比值），探討整體「1」從連續量（一張紙）擴展到離散量（一盒 12 顆糖）時的認知衝突。',
@@ -861,14 +833,14 @@
         tools: ['圓形與長條分數板', '色紙摺紙教具', 'Polypad 分數條'],
         assignmentId: 'w6',
       unitUrl: 'fraction/index.html',
-        assignmentText: '【試行作業】設計一個分數概念建立之 10 分鐘微格教學活動與迷思診斷題',
-        isMilestone: true
+        assignmentText: '設計一個分數概念建立之 10 分鐘微格教學活動與迷思診斷題',
+        isMilestone: false
       },
       {
         week: 7,
         stage: 'stage2',
-        stageLabel: '第二階段：九大主軸（試行重點單元）',
-        title: '分數（二）：運算【試行單元】',
+        stageLabel: '第二階段：九大主軸',
+        title: '分數（二）：運算',
         codes: 'N-5-3、N-6-1、N-6-2、N-5-4 至 N-5-7、N-6-3',
         objective: '先建立因數、倍數與公倍數作為通分基礎，再說明異分母加減、分數乘除的概念意義，而非僅教導算則口訣',
         hour1Theory: '先釐清因數、倍數、公因數與公倍數的意義（N-5-3），以及質因數分解與短除法如何用於約分與通分（N-6-1、N-6-2）：通分是找兩個分母的公倍數，約分是找分子與分母的公因數。接著闡釋「相同單位分數才能相加減（通分的本質）」、分數乘以分數的單位量再分割意義，以及「包含除」觀點下的分數除法意義。',
@@ -1155,10 +1127,10 @@
       {
         id: 'w6',
         week: '第 6 週',
-        title: 'W6 分數概念建立微格教學活動設計【試行作業】',
+        title: 'W6 分數概念建立微格教學活動設計',
         category: '每週單元作業 (15%)',
         due: '2026/10/25',
-        desc: '【本次試行作業】針對 N-3-9 或 N-4-6 設計 10 分鐘微格教學活動，透過分數板或摺紙打破「等分不等量／離散量單位混淆」迷思，並附 1 題診斷選擇題與誘答解析。',
+        desc: '針對 N-3-9 或 N-4-6 設計 10 分鐘微格教學活動，透過分數板或摺紙打破「等分不等量／離散量單位混淆」迷思，並附 1 題診斷選擇題與誘答解析。',
         deliverable: '10 分鐘微格活動設計單＋1 題迷思診斷題（命名：W06_分數概念設計_學號姓名.pdf）',
         lmsUrl: ''
       },
@@ -1254,7 +1226,7 @@
 
     const livePollsData = [
       {
-        question: '【W6 分數試行】一盒巧克力有 12 顆，小美吃了 1/3 盒，學童卻回答「1/4 盒」。請問學童最可能卡在哪個認知關卡？',
+        question: '【W6 分數】一盒巧克力有 12 顆，小美吃了 1/3 盒，學童卻回答「1/4 盒」。請問學童最可能卡在哪個認知關卡？',
         options: [
           { text: 'A. 混淆「整體 1（1 盒 12 顆）」與「部分個數（4 顆）」，將算出的 4 顆直接套回分母變成 1/4', votes: 0 },
           { text: 'B. 不會計算 12 ÷ 3 = 4 的基本除法', votes: 0 },
@@ -1351,7 +1323,8 @@
       'N-6-8': { grade: '六年級', axis: '數與量（基準量與比較量）', desc: '解題：基準量與比較量。比和比值的應用。含交換基準時之關係。' },
       'R-2-4': { grade: '二年級', axis: '關係（代數前置）', desc: '加法與減法的關係：加減互逆。應用於驗算與解題。' },
       'R-6-1': { grade: '六年級', axis: '關係（數的計算規律）', desc: '數的計算規律：小學最後應認識（1）整數、小數、分數都是數，享有一樣的計算規律。（2）整數乘除計算及規律，因分數運算更容易理解。（3）逐漸體會乘法和除法的計算實為一體。併入其他教學活動。' },
-      'S-4-5': { grade: '四年級', axis: '空間與形狀（幾何）', desc: '三角形：以邊與角的特徵認識特殊三角形並能作圖。如正三角形、等腰三角形、直角三角形、銳角三角形、鈍角三角形。' },
+      'S-4-5': { grade: '四年級', axis: '空間與形狀（幾何）', desc: '垂直與平行：以具體操作為主。直角是 90 度。直角常用記號。垂直於一線的兩線相互平行。平行線間距離處處相等。作垂直線；作平行線。' },
+      'S-4-7': { grade: '四年級', axis: '空間與形狀（幾何）', desc: '三角形：以邊與角的特徵認識特殊三角形並能作圖。如正三角形、等腰三角形、直角三角形、銳角三角形、鈍角三角形。' },
       'S-6-3': { grade: '六年級', axis: '空間與形狀（圓與扇形）', desc: '圓周率、圓周長、圓面積、扇形面積：用分割說明圓面積公式。求扇形弧長與面積。' },
       'D-5-1': { grade: '五年級', axis: '資料與不確定性', desc: '製作折線圖：製作生活中的折線圖。' },
       'D-6-2': { grade: '六年級', axis: '資料與不確定性', desc: '解題：可能性。從具體情境中認識事件發生的可能性大小（不超前教導國中機率分數公式）。' }
@@ -1530,7 +1503,7 @@
                 <div>
                   <div class="flex flex-wrap items-center gap-2">
                     <h3 class="font-bold text-base sm:text-lg text-navy">${item.title}</h3>
-                    ${item.isMilestone ? '<span class="px-2 py-0.5 bg-amber-100 text-amber-800 text-[11px] font-bold rounded-full"><i class="fa-solid fa-flag mr-1"></i>試行／里程碑</span>' : ''}
+                    ${item.isMilestone ? '<span class="px-2 py-0.5 bg-amber-100 text-amber-800 text-[11px] font-bold rounded-full"><i class="fa-solid fa-flag mr-1"></i>里程碑</span>' : ''}
                   </div>
                   <div class="text-xs text-slate-500 mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
                     <span class="font-semibold text-blue-700"><i class="fa-solid fa-tag mr-1"></i>${item.codes}</span>

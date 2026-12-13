@@ -26,6 +26,8 @@ GitHub Pages 靜態網站：https://chancey58-spec.github.io/math-pedagogy/
 ## 網站結構
 
 - `index.html`：課程平台主頁（五個分頁）。
+- `assets/site.css`：主頁的版面樣式，由 Tailwind 預先產生，不再從外部 CDN 載入。
+- `tools/`：產生 `assets/site.css` 用的設定。修改 `index.html` 的 class 後，在 repo 根目錄執行 `npx tailwindcss@3 -c tools/tailwind.config.js -i tools/tailwind.input.css -o assets/site.css --minify`。
 - `fraction/`：第 6 週「分數的第一堂課」互動單元與可填寫操作單。
 
 ## 說明
