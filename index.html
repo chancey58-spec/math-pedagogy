@@ -132,22 +132,22 @@
       </div>
 
       <!-- Primary Navigation Tabs -->
-      <nav class="flex overflow-x-auto bg-white text-slate-600 rounded-t-xl px-2 sm:px-4 pt-1 border-b border-slate-200 -mx-4 sm:mx-0">
-        <button onclick="switchTab('overview')" id="nav-overview" class="nav-btn tab-active whitespace-nowrap px-4 py-3 text-sm sm:text-base flex items-center gap-2 transition-colors hover:text-navy">
-          <i class="fa-solid fa-compass text-amber-600"></i>1. 課程總覽與課綱
+      <nav aria-label="課程平台分頁" class="grid grid-cols-5 md:flex md:overflow-x-auto bg-white text-slate-600 rounded-t-xl px-2 sm:px-4 pt-1 border-b border-slate-200 -mx-4 sm:mx-0">
+        <button onclick="switchTab('overview')" id="nav-overview" class="nav-btn tab-active whitespace-nowrap px-1 py-2 md:px-4 md:py-3 text-xs md:text-base flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2 transition-colors hover:text-navy">
+          <i class="fa-solid fa-compass text-amber-600"></i><span class="hidden xl:inline">1. 課程總覽與課綱</span><span class="hidden md:inline xl:hidden">課程總覽</span><span class="md:hidden">總覽</span>
         </button>
-        <button onclick="switchTab('curriculum')" id="nav-curriculum" class="nav-btn whitespace-nowrap px-4 py-3 text-sm sm:text-base flex items-center gap-2 transition-colors hover:text-navy">
-          <i class="fa-solid fa-layer-group text-emerald-600"></i>2. 18 週理論與實務進度
+        <button onclick="switchTab('curriculum')" id="nav-curriculum" class="nav-btn whitespace-nowrap px-1 py-2 md:px-4 md:py-3 text-xs md:text-base flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2 transition-colors hover:text-navy">
+          <i class="fa-solid fa-layer-group text-emerald-600"></i><span class="hidden xl:inline">2. 18 週理論與實務進度</span><span class="hidden md:inline xl:hidden">18 週進度</span><span class="md:hidden">18 週</span>
         </button>
-        <button onclick="switchTab('assignments')" id="nav-assignments" class="nav-btn whitespace-nowrap px-4 py-3 text-sm sm:text-base flex items-center gap-2 transition-colors hover:text-navy">
-          <i class="fa-solid fa-up-right-from-square text-blue-600"></i>3. 作業規範與學校平台傳送門
-          <span id="badge-pending-count" class="text-xs bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded-full">9</span>
+        <button onclick="switchTab('assignments')" id="nav-assignments" class="nav-btn relative whitespace-nowrap px-1 py-2 md:px-4 md:py-3 text-xs md:text-base flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2 transition-colors hover:text-navy">
+          <i class="fa-solid fa-up-right-from-square text-blue-600"></i><span class="hidden xl:inline">3. 作業規範與學校平台傳送門</span><span class="hidden md:inline xl:hidden">作業與繳交</span><span class="md:hidden">作業</span>
+          <span id="badge-pending-count" class="absolute top-1 right-1 md:static text-[10px] md:text-xs leading-none md:leading-normal bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded-full">9</span>
         </button>
-        <button onclick="switchTab('interaction')" id="nav-interaction" class="nav-btn whitespace-nowrap px-4 py-3 text-sm sm:text-base flex items-center gap-2 transition-colors hover:text-navy">
-          <i class="fa-solid fa-comments text-purple-600"></i>4. 課室互動與討論區
+        <button onclick="switchTab('interaction')" id="nav-interaction" class="nav-btn whitespace-nowrap px-1 py-2 md:px-4 md:py-3 text-xs md:text-base flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2 transition-colors hover:text-navy">
+          <i class="fa-solid fa-comments text-purple-600"></i><span class="hidden xl:inline">4. 課室互動與討論區</span><span class="hidden md:inline xl:hidden">課室互動</span><span class="md:hidden">互動</span>
         </button>
-        <button onclick="switchTab('resources')" id="nav-resources" class="nav-btn whitespace-nowrap px-4 py-3 text-sm sm:text-base flex items-center gap-2 transition-colors hover:text-navy">
-          <i class="fa-solid fa-folder-open text-teal-600"></i>5. 參考資料與下載中心
+        <button onclick="switchTab('resources')" id="nav-resources" class="nav-btn whitespace-nowrap px-1 py-2 md:px-4 md:py-3 text-xs md:text-base flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2 transition-colors hover:text-navy">
+          <i class="fa-solid fa-folder-open text-teal-600"></i><span class="hidden xl:inline">5. 參考資料與下載中心</span><span class="hidden md:inline xl:hidden">參考資料</span><span class="md:hidden">資源</span>
         </button>
       </nav>
     </div>
@@ -554,6 +554,8 @@
             </h4>
             <p class="text-[11px] text-slate-500 mb-2 leading-relaxed">課堂上由教師投影：請全班舉手，每舉一隻手就點一下選項加 1 票。</p>
             <div id="poll-options-container" class="space-y-2.5"></div>
+            <button type="button" id="poll-reveal-btn" onclick="togglePollAnswer()" aria-expanded="false" aria-controls="poll-answer" class="mt-3 w-full px-3 py-2 rounded-xl border border-emerald-600 text-emerald-800 text-xs sm:text-sm font-bold hover:bg-emerald-50 transition-all">公布答案與解析</button>
+            <div id="poll-answer" class="hidden mt-2 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-slate-800 leading-relaxed" aria-live="polite"></div>
             <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
               <span id="poll-total-votes">目前總票數：0 票</span>
               <span class="flex gap-3"><button onclick="undoPollVote()" class="text-slate-400 hover:text-navy underline">復原上一票</button><button onclick="resetPollVotes()" class="text-slate-400 hover:text-navy underline">重置本題票數</button></span>
@@ -1233,6 +1235,8 @@
           { text: 'C. 誤以為 1/3 盒一定只能代表 1 顆巧克力', votes: 0 },
           { text: 'D. 無法分辨分子與分母的上下位置', votes: 0 }
         ],
+        answer: 0,
+        explain: '答案是 A。學生算出 12 ÷ 3 = 4 顆，卻把「4 顆」當成分母，回答 1/4 盒，表示他沒有分清「整體 1 是一盒 12 顆」和「部分是 4 顆」。這是離散量分數最常見的困難。B 不對，因為他能算出 4；C、D 都無法解釋為什麼答案剛好是 1/4。追問：「一盒是多少顆？4 顆占一盒的幾分之幾？」'
       },
       {
         question: '【W4 加減題型】「哥哥比弟弟多 5 顆糖，哥哥有 12 顆，弟弟有幾顆？」屬於哪類語意結構？',
@@ -1242,6 +1246,8 @@
           { text: 'C. 比較型 — 基準量（較小量）未知，語意與運算方向相反', votes: 0 },
           { text: 'D. 添加型 — 改變量未知', votes: 0 }
         ],
+        answer: 2,
+        explain: '答案是 C。題目比較哥哥和弟弟兩個量，已知較大量 12 和差量 5，要求較小量（基準量）。關鍵字「多」容易讓學生做加法，但正確算式是 12 − 5，語意和運算方向相反，所以比較型是學生最容易出錯的題型。題目裡沒有拿走或添加的動作，所以不是 A、D；也不是兩部分合起來，所以不是 B。'
       },
       {
         question: '【W5 乘除與餘數】26 顆巧克力每 4 顆裝一盒，某生寫出「26 ÷ 4 = 5 … 6（裝滿 5 盒剩 6 顆）」。最核心的概念錯誤為何？',
@@ -1251,6 +1257,8 @@
           { text: 'C. 乘法事實記錯，以為 4 × 5 = 26', votes: 0 },
           { text: 'D. 誤用「商＋1」進位法處理餘數', votes: 0 }
         ],
+        answer: 0,
+        explain: '答案是 A。剩下的 6 顆還能再裝 1 盒，表示學生沒有掌握「餘數必須比除數小」。從分裝情境看，只要滿 4 顆就能再裝一盒。B 不對，每 4 顆一盒是包含除，學生的列式沒有錯；C、D 也無法說明為什麼會出現「餘 6」。追問：「剩下 6 顆，還能再裝滿一盒嗎？」'
       },
       {
         question: '【W8 小數迷思】學生認為「0.25 > 0.3」時，最推薦優先介入哪種表徵？',
@@ -1260,6 +1268,8 @@
           { text: 'C. 背誦十分位、百分位的位名口訣', votes: 0 },
           { text: 'D. 直接轉換成分數 25/100 與 3/10 做通分', votes: 0 }
         ],
+        answer: 1,
+        explain: '答案是 B。百格板把 1 當成整體，0.25 是 25 小格，0.3 是 3 條也就是 30 小格，學生可以直接看出 0.3 比較大，並理解為什麼 0.3 = 0.30。A、C 只給口訣，沒有處理「小數點後位數多就比較大」的整數經驗；D 的通分對這個階段太抽象，而且跳過了量的意義。'
       },
       {
         question: '【W12 幾何迷思】四年級學生看到旋轉 45° 擺放的正方形（尖角朝上），堅持說「這是菱形，不是正方形」。該生處於范希爾哪一層次？',
@@ -1269,6 +1279,8 @@
           { text: 'C. Level 2 非形式演繹期（已理解正方形與菱形的包含關係）', votes: 0 },
           { text: 'D. Level 3 形式演繹期（能進行幾何公理證明）', votes: 0 }
         ],
+        answer: 0,
+        explain: '答案是 A。學生只依照「標準擺放的外觀」判斷圖形，旋轉後就認不出來，這是范希爾第 0 層「視覺期」的典型表現。如果在第 1 層，他會檢查四邊等長、四個直角，發現旋轉不影響這些性質；第 2、3 層更不可能。追問：「轉回來之後，它的邊和角有沒有改變？」'
       },
       {
         question: '【W14 比與比例】原本 2 匙茶葉配 3 杯水，改用 6 匙茶葉時某生誤答「需要 3 + 4 = 7 杯水」。該生展現了哪種錯誤思維？',
@@ -1278,6 +1290,8 @@
           { text: 'C. 誤將比值寫成最簡整數比', votes: 0 },
           { text: 'D. 單位換算進率背誦錯誤', votes: 0 }
         ],
+        answer: 0,
+        explain: '答案是 A。茶葉從 2 匙變成 6 匙是乘以 3，水也應該乘以 3 變成 9 杯；學生卻用「茶葉多了 4 匙，水也多 4 杯」，這是加法思維。這是比例教學最需要處理的迷思，可以用雙線段圖或「1 匙配幾杯」來對照。B、C、D 都和這個錯誤的算法無關。'
       },
       {
         question: '【W15 代數前置】國小學童寫出「8 + 4 = 12 + 5」的主因是什麼？',
@@ -1287,6 +1301,8 @@
           { text: 'C. 學生不認識「+」號的合併意義', votes: 0 },
           { text: 'D. 題目缺少括號導致運算順序混淆', votes: 0 }
         ],
+        answer: 0,
+        explain: '答案是 A。學生把等號看成「接著寫出答案」的指令，先算 8 + 4 = 12，再把 + 5 接下去，而不是把等號看成「左右兩邊一樣多」。這是代數前置最核心的迷思。B、C 不對，學生加法沒有錯；D 也不對，這個算式和運算順序無關。可以用天平或「8 + 4 = □ + 5」讓學生檢查左右是否相等。'
       }
     ];
 
@@ -1756,6 +1772,7 @@
       const idx = parseInt(document.getElementById('poll-selector').value, 10) || 0;
       const poll = livePollsData[idx];
       document.getElementById('poll-question-text').textContent = poll.question;
+      const revealed = pollAnswerShownFor === idx;
 
       const totalVotes = poll.options.reduce((sum, opt) => sum + opt.votes, 0);
       document.getElementById('poll-total-votes').textContent = `目前總票數：${totalVotes} 票`;
@@ -1765,9 +1782,9 @@
         const pct = totalVotes > 0 ? Math.round((opt.votes / totalVotes) * 100) : 0;
         const isVoted = false;
         html += `
-          <button onclick="castPollVote(${idx}, ${optIdx})" class="w-full text-left p-2.5 rounded-xl border ${isVoted ? 'border-purple-500 bg-purple-50/70' : 'border-slate-200 bg-slate-50/50 hover:bg-slate-100'} transition-all relative overflow-hidden">
+          <button onclick="castPollVote(${idx}, ${optIdx})" class="w-full text-left p-2.5 rounded-xl border ${revealed && optIdx === poll.answer ? 'border-emerald-600 bg-emerald-50' : (isVoted ? 'border-purple-500 bg-purple-50/70' : 'border-slate-200 bg-slate-50/50 hover:bg-slate-100')} transition-all relative overflow-hidden">
             <div class="relative z-10 flex items-center justify-between gap-2 text-xs">
-              <span class="font-semibold text-slate-800">${opt.text}</span>
+              <span class="font-semibold text-slate-800">${opt.text}${revealed && optIdx === poll.answer ? ' <span class="ml-1 px-1.5 py-0.5 rounded bg-emerald-700 text-white text-[11px]">✓ 正解</span>' : ''}</span>
               <span class="font-black text-navy shrink-0">${pct}% (${opt.votes})</span>
             </div>
             <div class="mt-1.5 w-full bg-slate-200/70 rounded-full h-1.5 overflow-hidden">
@@ -1777,6 +1794,20 @@
         `;
       });
       document.getElementById('poll-options-container').innerHTML = html;
+      const btn = document.getElementById('poll-reveal-btn');
+      const box = document.getElementById('poll-answer');
+      btn.textContent = revealed ? '隱藏答案' : '公布答案與解析';
+      btn.setAttribute('aria-expanded', revealed ? 'true' : 'false');
+      box.textContent = revealed ? poll.explain : '';
+      box.classList.toggle('hidden', !revealed);
+    }
+
+    // 公布答案：只影響目前投影的這一題，換題時自動收起
+    var pollAnswerShownFor = -1;
+    function togglePollAnswer() {
+      const idx = parseInt(document.getElementById('poll-selector').value, 10) || 0;
+      pollAnswerShownFor = pollAnswerShownFor === idx ? -1 : idx;
+      renderLivePoll();
     }
 
     const POLL_STORAGE_KEY = 'elem_math_pedagogy_poll_votes_v1';
