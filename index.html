@@ -132,21 +132,21 @@
       </div>
 
       <!-- Primary Navigation Tabs -->
-      <nav aria-label="課程平台分頁" class="grid grid-cols-5 md:flex md:overflow-x-auto bg-white text-slate-600 rounded-t-xl px-2 sm:px-4 pt-1 border-b border-slate-200 -mx-4 sm:mx-0">
-        <button onclick="switchTab('overview')" id="nav-overview" class="nav-btn tab-active whitespace-nowrap px-1 py-2 md:px-4 md:py-3 text-xs md:text-base flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2 transition-colors hover:text-navy">
+      <nav role="tablist" aria-label="課程平台分頁" class="grid grid-cols-5 md:flex md:overflow-x-auto bg-white text-slate-600 rounded-t-xl px-2 sm:px-4 pt-1 border-b border-slate-200 -mx-4 sm:mx-0">
+        <button type="button" role="tab" aria-selected="true" aria-controls="tab-overview" tabindex="0" onclick="switchTab('overview')" id="nav-overview" class="nav-btn tab-active whitespace-nowrap px-1 py-2 md:px-4 md:py-3 text-xs md:text-base flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2 transition-colors hover:text-navy">
           <i class="fa-solid fa-compass text-amber-600"></i><span class="hidden xl:inline">1. 課程總覽與課綱</span><span class="hidden md:inline xl:hidden">課程總覽</span><span class="md:hidden">總覽</span>
         </button>
-        <button onclick="switchTab('curriculum')" id="nav-curriculum" class="nav-btn whitespace-nowrap px-1 py-2 md:px-4 md:py-3 text-xs md:text-base flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2 transition-colors hover:text-navy">
+        <button type="button" role="tab" aria-selected="false" aria-controls="tab-curriculum" tabindex="-1" onclick="switchTab('curriculum')" id="nav-curriculum" class="nav-btn whitespace-nowrap px-1 py-2 md:px-4 md:py-3 text-xs md:text-base flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2 transition-colors hover:text-navy">
           <i class="fa-solid fa-layer-group text-emerald-600"></i><span class="hidden xl:inline">2. 18 週理論與實務進度</span><span class="hidden md:inline xl:hidden">18 週進度</span><span class="md:hidden">18 週</span>
         </button>
-        <button onclick="switchTab('assignments')" id="nav-assignments" class="nav-btn relative whitespace-nowrap px-1 py-2 md:px-4 md:py-3 text-xs md:text-base flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2 transition-colors hover:text-navy">
+        <button type="button" role="tab" aria-selected="false" aria-controls="tab-assignments" tabindex="-1" onclick="switchTab('assignments')" id="nav-assignments" class="nav-btn relative whitespace-nowrap px-1 py-2 md:px-4 md:py-3 text-xs md:text-base flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2 transition-colors hover:text-navy">
           <i class="fa-solid fa-up-right-from-square text-blue-600"></i><span class="hidden xl:inline">3. 作業規範與學校平台傳送門</span><span class="hidden md:inline xl:hidden">作業與繳交</span><span class="md:hidden">作業</span>
           <span id="badge-pending-count" class="absolute top-1 right-1 md:static text-[10px] md:text-xs leading-none md:leading-normal bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded-full">9</span>
         </button>
-        <button onclick="switchTab('interaction')" id="nav-interaction" class="nav-btn whitespace-nowrap px-1 py-2 md:px-4 md:py-3 text-xs md:text-base flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2 transition-colors hover:text-navy">
+        <button type="button" role="tab" aria-selected="false" aria-controls="tab-interaction" tabindex="-1" onclick="switchTab('interaction')" id="nav-interaction" class="nav-btn whitespace-nowrap px-1 py-2 md:px-4 md:py-3 text-xs md:text-base flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2 transition-colors hover:text-navy">
           <i class="fa-solid fa-comments text-purple-600"></i><span class="hidden xl:inline">4. 課室互動與討論區</span><span class="hidden md:inline xl:hidden">課室互動</span><span class="md:hidden">互動</span>
         </button>
-        <button onclick="switchTab('resources')" id="nav-resources" class="nav-btn whitespace-nowrap px-1 py-2 md:px-4 md:py-3 text-xs md:text-base flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2 transition-colors hover:text-navy">
+        <button type="button" role="tab" aria-selected="false" aria-controls="tab-resources" tabindex="-1" onclick="switchTab('resources')" id="nav-resources" class="nav-btn whitespace-nowrap px-1 py-2 md:px-4 md:py-3 text-xs md:text-base flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2 transition-colors hover:text-navy">
           <i class="fa-solid fa-folder-open text-teal-600"></i><span class="hidden xl:inline">5. 參考資料與下載中心</span><span class="hidden md:inline xl:hidden">參考資料</span><span class="md:hidden">資源</span>
         </button>
       </nav>
@@ -169,7 +169,23 @@
     <!-- ===================================================================== -->
     <!-- MODULE 1: 課程總覽與課綱 (Overview, Objectives, Structure & Rubrics)   -->
     <!-- ===================================================================== -->
-    <section id="tab-overview" class="tab-content fade-in space-y-8">
+    <section id="tab-overview" role="tabpanel" aria-labelledby="nav-overview" class="tab-content fade-in space-y-8">
+      <div id="my-progress" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="text-lg sm:text-xl font-bold text-navy">我的進度</h2>
+          <span id="my-progress-count" class="text-sm font-bold text-emerald-800">已讀完 0 / 18 週（0%）</span>
+        </div>
+        <div class="mt-3 w-full bg-slate-200 rounded-full h-3 overflow-hidden" role="progressbar" aria-label="18 週閱讀進度" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0">
+          <div id="my-progress-bar" class="bg-emerald-700 h-3 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <p class="mt-3 text-sm text-slate-700">讀完一週就點一下週次，或在「18 週」分頁的週次卡片按「標記已讀完」。</p>
+        <div id="my-progress-weeks" class="mt-3 flex flex-wrap gap-1.5" aria-label="各週閱讀狀態"></div>
+        <p id="my-progress-next" class="mt-3 text-sm text-slate-700"></p>
+        <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+          <span>進度只存在這台裝置的瀏覽器，不會上傳，換電腦或清除瀏覽資料後會重新開始。</span>
+          <button type="button" onclick="clearProgress(this)" class="underline underline-offset-4 hover:text-navy">清除我的進度</button>
+        </div>
+      </div>
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div class="space-y-3 max-w-3xl">
@@ -218,12 +234,12 @@
               <p class="text-xs text-slate-600 leading-relaxed">運用皮亞傑、布魯納、建構主義與范希爾幾何思考層次，辨識學童迷思並設計診斷題。</p>
             </div>
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-navy/40 transition-all">
-              <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white font-bold text-sm flex items-center justify-center mb-2.5">三</div>
+              <div class="w-8 h-8 rounded-lg bg-emerald-700 text-white font-bold text-sm flex items-center justify-center mb-2.5">三</div>
               <h4 class="font-bold text-navy text-sm mb-1">善用多元表徵</h4>
               <p class="text-xs text-slate-600 leading-relaxed">靈活操作定位板、百格板、分數板及 GeoGebra、因材網，促進具體－圖像－符號轉換。</p>
             </div>
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-navy/40 transition-all">
-              <div class="w-8 h-8 rounded-lg bg-amber-600 text-white font-bold text-sm flex items-center justify-center mb-2.5">四</div>
+              <div class="w-8 h-8 rounded-lg bg-amber-700 text-white font-bold text-sm flex items-center justify-center mb-2.5">四</div>
               <h4 class="font-bold text-navy text-sm mb-1">設計素養教案</h4>
               <p class="text-xs text-slate-600 leading-relaxed">結合生活情境與數學本質，撰寫目標與評量一致的教案，避免關鍵字解題陷阱。</p>
             </div>
@@ -258,7 +274,7 @@
               </div>
             </div>
             <div class="flex items-start gap-4 p-4 rounded-xl bg-amber-50/70 border border-amber-200/80">
-              <span class="px-2.5 py-1 rounded-lg bg-amber-600 text-white text-xs font-bold shrink-0 mt-0.5">第 17–18 週</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-700 text-white text-xs font-bold shrink-0 mt-0.5">第 17–18 週</span>
               <div>
                 <h4 class="font-bold text-navy text-sm sm:text-base">階段三：微型試教實戰與九大主軸總結</h4>
                 <p class="text-xs sm:text-sm text-slate-600 mt-1">形成「教案設計 → 同儕互評 → 修正定稿 → 12–15 分鐘現場試教 → 深度省思檔案」完整閉環。</p>
@@ -353,7 +369,7 @@
     <!-- ===================================================================== -->
     <!-- MODULE 2: 18 週理論與實務雙軌進度 (Dual-Track Curriculum Explorer)       -->
     <!-- ===================================================================== -->
-    <section id="tab-curriculum" class="tab-content hidden fade-in space-y-6">
+    <section id="tab-curriculum" role="tabpanel" aria-labelledby="nav-curriculum" class="tab-content hidden fade-in space-y-6">
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="flex flex-wrap items-center gap-2">
@@ -373,9 +389,9 @@
           </div>
 
           <div class="relative w-full lg:w-80">
-            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
             <input type="text" id="curriculum-search" oninput="searchCurriculum()" placeholder="搜尋主題、課綱編碼 (如 N-4-5、分數)..." class="w-full pl-10 pr-8 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy focus:bg-white transition-all" />
-            <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs">
+            <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-600 text-xs">
               <i class="fa-solid fa-circle-xmark"></i>
             </button>
           </div>
@@ -392,7 +408,7 @@
     <!-- ===================================================================== -->
     <!-- MODULE 3: 作業規範與學校平台傳送門 (Mode A: LMS Redirect & Self-Check)   -->
     <!-- ===================================================================== -->
-    <section id="tab-assignments" class="tab-content hidden fade-in space-y-6">
+    <section id="tab-assignments" role="tabpanel" aria-labelledby="nav-assignments" class="tab-content hidden fade-in space-y-6">
       <div class="bg-gradient-to-r from-navy via-navy-light to-slate-800 text-white rounded-2xl shadow-md p-6 sm:p-8">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
           <div class="space-y-2.5 max-w-2xl">
@@ -427,7 +443,7 @@
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
           <div class="text-xs font-bold text-slate-500">全學期應繳作業總數</div>
           <div class="text-2xl font-black text-navy mt-1">9 項任務</div>
-          <div class="text-xs text-slate-400 mt-1">含平常作業 15% ＋ 期中 20% ＋ 期末 50%</div>
+          <div class="text-xs text-slate-500 mt-1">含平常作業 15% ＋ 期中 20% ＋ 期末 50%</div>
         </div>
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
           <div class="text-xs font-bold text-slate-500">個人自主檢核已完成</div>
@@ -473,7 +489,7 @@
             </div>
 
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
-              <div class="text-xs font-bold text-slate-500">目前檢視作業項目：</div>
+              <label for="submit-assignment-select" class="block text-xs font-bold text-slate-600">目前檢視作業項目：</label>
               <select id="submit-assignment-select" onchange="onSelectAssignmentChange()" class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-navy font-bold text-navy"></select>
               <div id="selected-assignment-detail" class="text-xs text-slate-600 leading-relaxed pt-1"></div>
             </div>
@@ -503,7 +519,7 @@
     <!-- ===================================================================== -->
     <!-- MODULE 4: 課室互動與討論區 (Forum + Classroom Live Toolkit)            -->
     <!-- ===================================================================== -->
-    <section id="tab-interaction" class="tab-content hidden fade-in">
+    <section id="tab-interaction" role="tabpanel" aria-labelledby="nav-interaction" class="tab-content hidden fade-in">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         
         <!-- Left 7 Cols: Misconception & Pedagogy Discussion Wall -->
@@ -539,7 +555,7 @@
               <span class="px-2.5 py-1 bg-purple-100 text-purple-800 text-xs font-bold rounded-lg">
                 <i class="fa-solid fa-square-poll-vertical mr-1"></i>課堂舉手計票 (7 題組)
               </span>
-              <select id="poll-selector" onchange="changePollQuestion()" class="text-xs border border-slate-200 rounded-lg px-2 py-1 bg-slate-50 font-medium text-navy max-w-[230px]">
+              <select id="poll-selector" aria-label="選擇投票題目" onchange="changePollQuestion()" class="text-xs border border-slate-200 rounded-lg px-2 py-1 bg-slate-50 font-medium text-navy max-w-[230px]">
                 <option value="0" selected>W6 分數：離散量（1/3 盒糖果）</option>
                 <option value="1">W4 加減：比較型基準量未知</option>
                 <option value="2">W5 除法：餘數大於除數（26 ÷ 4）</option>
@@ -558,7 +574,7 @@
             <div id="poll-answer" class="hidden mt-2 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-slate-800 leading-relaxed" aria-live="polite"></div>
             <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
               <span id="poll-total-votes">目前總票數：0 票</span>
-              <span class="flex gap-3"><button onclick="undoPollVote()" class="text-slate-400 hover:text-navy underline">復原上一票</button><button onclick="resetPollVotes()" class="text-slate-400 hover:text-navy underline">重置本題票數</button></span>
+              <span class="flex gap-3"><button onclick="undoPollVote()" class="text-slate-500 hover:text-navy underline">復原上一票</button><button onclick="resetPollVotes()" class="text-slate-500 hover:text-navy underline">重置本題票數</button></span>
             </div>
           </div>
 
@@ -572,10 +588,10 @@
                 <div class="text-xs text-slate-400 mb-1" id="timer-mode-label">試教演示模式（建議 12–15 分鐘）</div>
                 <div id="timer-display" class="text-4xl sm:text-5xl font-black tracking-wider font-mono text-amber-400 my-2">15:00</div>
                 <div class="flex flex-wrap justify-center gap-2 mt-3">
-                  <button onclick="startTimer()" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-lg transition-all">
+                  <button onclick="startTimer()" class="px-3.5 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-lg transition-all">
                     <i class="fa-solid fa-play mr-1"></i>開始
                   </button>
-                  <button onclick="pauseTimer()" class="px-3.5 py-1.5 bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold rounded-lg transition-all">
+                  <button onclick="pauseTimer()" class="px-3.5 py-1.5 bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold rounded-lg transition-all">
                     <i class="fa-solid fa-pause mr-1"></i>暫停
                   </button>
                   <button onclick="setTimerPreset(15, '試教演示模式（15 分鐘）')" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-xs font-semibold rounded-lg">
@@ -630,7 +646,7 @@
     <!-- ===================================================================== -->
     <!-- MODULE 5: 參考資料與下載中心 (Cloud Drive Link Mode)                  -->
     <!-- ===================================================================== -->
-    <section id="tab-resources" class="tab-content hidden fade-in space-y-6">
+    <section id="tab-resources" role="tabpanel" aria-labelledby="nav-resources" class="tab-content hidden fade-in space-y-6">
       <div class="bg-gradient-to-r from-navy via-navy-light to-slate-800 text-white rounded-2xl shadow-md p-6 sm:p-8">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
           <div class="space-y-2.5 max-w-2xl">
@@ -1360,8 +1376,10 @@
     window.addEventListener('DOMContentLoaded', () => {
       loadCloudConfigFromStorage();
       loadStudentChecklistFromStorage();
+      loadProgressFromStorage();
       renderRubricTable('midterm');
       renderCurriculumList();
+      renderProgressSummary();
       renderLmsPortalBanner();
       renderAssignmentsModule();
       renderForumPosts();
@@ -1378,10 +1396,38 @@
       document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
       document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('tab-active'));
 
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.setAttribute('aria-selected', 'false');
+        btn.setAttribute('tabindex', '-1');
+      });
+
       document.getElementById(`tab-${tabId}`).classList.remove('hidden');
-      document.getElementById(`nav-${tabId}`).classList.add('tab-active');
+      const activeBtn = document.getElementById(`nav-${tabId}`);
+      activeBtn.classList.add('tab-active');
+      activeBtn.setAttribute('aria-selected', 'true');
+      activeBtn.setAttribute('tabindex', '0');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
+    // 分頁列鍵盤操作：左右方向鍵切換，Home／End 跳到第一個或最後一個分頁
+    document.addEventListener('DOMContentLoaded', () => {
+      const tablist = document.querySelector('[role="tablist"]');
+      if (!tablist) return;
+      tablist.addEventListener('keydown', e => {
+        const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+        const i = tabs.indexOf(document.activeElement);
+        if (i < 0) return;
+        let next = null;
+        if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+        else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (e.key === 'Home') next = tabs[0];
+        else if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (!next) return;
+        e.preventDefault();
+        next.click();
+        next.focus();
+      });
+    });
 
     // =========================================================================
     // 7. MODULE 1: RUBRICS TABLE RENDERING
@@ -1491,12 +1537,12 @@
       filtered.forEach((item) => {
         const isOpen = (item.week === 6 && !keyword) || keyword.length > 0;
         const milestoneBorder = item.isMilestone ? 'border-amber-400 bg-amber-50/30' : 'border-slate-200 bg-white';
-        const weekBadgeClass = item.isMilestone ? 'bg-amber-600 text-white' : 'bg-navy text-white';
+        const weekBadgeClass = item.isMilestone ? 'bg-amber-700 text-white' : 'bg-navy text-white';
 
         const toolsBadges = item.tools.map(t => `<span class="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded text-[11px] font-medium"><i class="fa-solid fa-wrench mr-1 text-[10px]"></i>${t}</span>`).join('');
 
         const jumpButton = item.assignmentId
-          ? `<button onclick="jumpToAssignment('${item.assignmentId}')" class="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-lg shadow-xs transition-all">
+          ? `<button onclick="jumpToAssignment('${item.assignmentId}')" class="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold rounded-lg shadow-xs transition-all">
                <i class="fa-solid fa-arrow-up-right-from-square"></i>前往繳交本週作業
              </button>`
           : `<span class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 bg-slate-100 text-slate-600 text-xs rounded-lg">
@@ -1511,7 +1557,8 @@
 
         html += `
           <div class="rounded-2xl border ${milestoneBorder} shadow-xs overflow-hidden transition-all">
-            <div onclick="toggleWeekCard(${item.week})" class="p-4 sm:p-5 cursor-pointer hover:bg-slate-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-col sm:flex-row sm:items-stretch">
+            <div role="button" tabindex="0" aria-expanded="${isOpen}" aria-controls="body-week-${item.week}" onclick="toggleWeekCard(${item.week})" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggleWeekCard(${item.week}); }" class="flex-1 min-w-0 p-4 sm:p-5 cursor-pointer hover:bg-slate-50/80 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="flex items-start sm:items-center gap-3.5">
                 <div class="${weekBadgeClass} px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm shrink-0 text-center min-w-[74px]">
                   第 ${item.week} 週
@@ -1529,9 +1576,13 @@
                 </div>
               </div>
               <div class="flex items-center justify-end gap-2 shrink-0">
-                <span class="text-xs text-slate-400 font-medium">${isOpen ? '收合詳情' : '展開雙軌教法'}</span>
-                <i id="chevron-week-${item.week}" class="fa-solid fa-chevron-down text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}"></i>
+                <span id="toggle-label-week-${item.week}" class="text-xs text-slate-500 font-medium">${isOpen ? '收合詳情' : '展開雙軌教法'}</span>
+                <i id="chevron-week-${item.week}" class="fa-solid fa-chevron-down text-slate-500 transition-transform ${isOpen ? 'rotate-180' : ''}" aria-hidden="true"></i>
               </div>
+            </div>
+            <div class="flex items-center px-4 pb-4 sm:p-0 sm:pr-5 sm:pl-1">
+              ${weekReadButtonHtml(item.week)}
+            </div>
             </div>
 
             <div id="body-week-${item.week}" class="${isOpen ? '' : 'hidden'} border-t border-slate-200/80 bg-slate-50/60 p-4 sm:p-6">
@@ -1542,7 +1593,7 @@
                       <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-navy text-white">
                         <i class="fa-solid fa-book-open mr-1.5"></i>第 1 小時：教材分析與理論
                       </span>
-                      <span class="text-xs text-slate-400 font-medium">概念脈絡與迷思診斷</span>
+                      <span class="text-xs text-slate-500 font-medium">概念脈絡與迷思診斷</span>
                     </div>
                     <div class="mb-3">
                       <div class="text-xs font-bold text-slate-500 mb-1">核心學習目標：</div>
@@ -1561,10 +1612,10 @@
                 <div class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200 shadow-2xs flex flex-col justify-between">
                   <div>
                     <div class="flex items-center justify-between mb-2.5 pb-2 border-b border-slate-100">
-                      <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-emerald-600 text-white">
+                      <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-emerald-700 text-white">
                         <i class="fa-solid fa-hands-holding-circle mr-1.5"></i>第 2 小時：教法實作與活動
                       </span>
-                      <span class="text-xs text-slate-400 font-medium">教具操作與活動設計</span>
+                      <span class="text-xs text-slate-500 font-medium">教具操作與活動設計</span>
                     </div>
                     <div class="mb-3">
                       <div class="text-xs font-bold text-slate-500 mb-1">課堂實作與教具操作任務：</div>
@@ -1596,6 +1647,103 @@
       const chevron = document.getElementById(`chevron-week-${weekNum}`);
       body.classList.toggle('hidden');
       chevron.classList.toggle('rotate-180');
+      const isOpen = !body.classList.contains('hidden');
+      const header = document.querySelector(`[aria-controls="body-week-${weekNum}"]`);
+      if (header) header.setAttribute('aria-expanded', String(isOpen));
+      const label = document.getElementById(`toggle-label-week-${weekNum}`);
+      if (label) label.textContent = isOpen ? '收合詳情' : '展開雙軌教法';
+    }
+
+    // =========================================================================
+    // 我的進度：學生自己勾選哪些週已讀完，只存在這台裝置（localStorage）
+    // =========================================================================
+    const PROGRESS_STORAGE_KEY = 'elem_math_pedagogy_progress_v1';
+    let readWeeks = new Set();
+
+    function loadProgressFromStorage() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(PROGRESS_STORAGE_KEY) || '[]');
+        if (Array.isArray(saved)) readWeeks = new Set(saved.map(Number).filter(w => w >= 1 && w <= 18));
+      } catch (e) {
+        readWeeks = new Set();
+      }
+    }
+
+    function persistProgress() {
+      try {
+        localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify([...readWeeks].sort((a, b) => a - b)));
+      } catch (e) {
+        showToast('這個瀏覽器無法儲存進度（可能是無痕模式）。', 'info');
+      }
+    }
+
+    function weekReadButtonHtml(week) {
+      const done = readWeeks.has(week);
+      return `<button type="button" id="read-btn-week-${week}" onclick="toggleWeekRead(${week})" aria-pressed="${done}"
+        aria-label="第 ${week} 週${done ? '已讀完，按一下取消' : '標記為已讀完'}"
+        class="px-2.5 py-1.5 rounded-lg text-xs font-bold border whitespace-nowrap transition-colors ${done ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-white text-slate-700 border-slate-300 hover:border-emerald-700 hover:text-emerald-800'}">
+        ${done ? '✓ 已讀完' : '標記已讀完'}</button>`;
+    }
+
+    function toggleWeekRead(week) {
+      if (readWeeks.has(week)) readWeeks.delete(week);
+      else readWeeks.add(week);
+      persistProgress();
+      const btn = document.getElementById(`read-btn-week-${week}`);
+      if (btn) {
+        btn.outerHTML = weekReadButtonHtml(week);
+        const fresh = document.getElementById(`read-btn-week-${week}`);
+        if (fresh && document.activeElement === document.body) fresh.focus();
+      }
+      renderProgressSummary();
+    }
+
+    function renderProgressSummary() {
+      const box = document.getElementById('my-progress');
+      if (!box) return;
+      const count = readWeeks.size;
+      const pct = Math.round(count / 18 * 100);
+      document.getElementById('my-progress-count').textContent = `已讀完 ${count} / 18 週（${pct}%）`;
+      const bar = document.getElementById('my-progress-bar');
+      bar.style.width = `${pct}%`;
+      bar.parentElement.setAttribute('aria-valuenow', String(count));
+      bar.parentElement.setAttribute('aria-valuetext', `已讀完 ${count} 週，共 18 週`);
+      document.getElementById('my-progress-weeks').innerHTML = curriculumData.map(item => {
+        const done = readWeeks.has(item.week);
+        return `<button type="button" onclick="toggleWeekRead(${item.week})" aria-pressed="${done}" title="${item.title}"
+          aria-label="第 ${item.week} 週：${item.title}，${done ? '已讀完' : '未讀完'}"
+          class="w-9 h-9 rounded-lg text-xs font-bold border transition-colors ${done ? 'bg-emerald-700 text-white border-emerald-700' : 'bg-white text-slate-700 border-slate-300 hover:border-emerald-700'}">${item.week}</button>`;
+      }).join('');
+      const next = curriculumData.find(item => !readWeeks.has(item.week));
+      const nextBox = document.getElementById('my-progress-next');
+      nextBox.innerHTML = next
+        ? `下一週建議閱讀：<button type="button" onclick="openWeekFromProgress(${next.week})" class="font-bold text-navy underline underline-offset-4 hover:text-navy-light">第 ${next.week} 週・${next.title}</button>`
+        : '18 週都讀完了，記得整理期末教學檔案！';
+    }
+
+    function openWeekFromProgress(week) {
+      switchTab('curriculum');
+      if (typeof filterWeeks === 'function') filterWeeks('all');
+      const body = document.getElementById(`body-week-${week}`);
+      if (body && body.classList.contains('hidden')) toggleWeekCard(week);
+      const header = document.querySelector(`[aria-controls="body-week-${week}"]`);
+      if (header) setTimeout(() => { header.scrollIntoView({ block: 'start', behavior: 'smooth' }); header.focus({ preventScroll: true }); }, 50);
+    }
+
+    let progressClearArmed = false;
+    function clearProgress(btn) {
+      if (!progressClearArmed) {
+        progressClearArmed = true;
+        btn.textContent = '再按一次確認清除';
+        setTimeout(() => { progressClearArmed = false; btn.textContent = '清除我的進度'; }, 4000);
+        return;
+      }
+      progressClearArmed = false;
+      btn.textContent = '清除我的進度';
+      readWeeks = new Set();
+      persistProgress();
+      renderCurriculumList();
+      renderProgressSummary();
     }
 
     function jumpToAssignment(assignmentId) {
@@ -1660,7 +1808,7 @@
           <div onclick="selectAssignmentForUpload('${item.id}')" class="bg-white rounded-2xl p-4 sm:p-5 border ${isDone ? 'border-emerald-300 bg-emerald-50/15' : (isPilot ? 'border-amber-400 bg-amber-50/20' : 'border-slate-200')} hover:border-navy/50 shadow-2xs cursor-pointer transition-all">
             <div class="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <span class="text-[11px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">${item.category}</span>
+                <span class="text-[11px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded">${item.category}</span>
                 <h4 class="font-bold text-base text-navy mt-1">${item.title}</h4>
               </div>
               ${statusBadge}
@@ -1670,9 +1818,9 @@
               <i class="fa-solid fa-file-lines text-navy mr-1.5"></i><strong>應繳產出規格：</strong>${item.deliverable}
             </div>
             <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span class="text-slate-400"><i class="fa-regular fa-calendar mr-1"></i>建議截止日：${item.due}</span>
+              <span class="text-slate-500"><i class="fa-regular fa-calendar mr-1"></i>建議截止日：${item.due}</span>
               <div class="flex items-center gap-2">
-                <button type="button" onclick="toggleAssignmentChecklist('${item.id}', event)" class="px-3 py-1.5 rounded-lg font-bold border transition-colors ${isDone ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}">
+                <button type="button" onclick="toggleAssignmentChecklist('${item.id}', event)" class="px-3 py-1.5 rounded-lg font-bold border transition-colors ${isDone ? 'bg-emerald-700 text-white border-emerald-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}">
                   <i class="fa-${isDone ? 'solid fa-square-check' : 'regular fa-square'} mr-1"></i>${isDone ? '已在學校平台繳交' : '標記為已繳交'}
                 </button>
                 <button type="button" onclick="event.stopPropagation(); openLmsPortal();" class="px-3 py-1.5 rounded-lg font-bold bg-navy/10 hover:bg-navy hover:text-white text-navy transition-colors">
@@ -1747,9 +1895,11 @@
       if (SITE_LINKS.discussionUrl) {
         status.textContent = '';
         btn.classList.remove('opacity-50', 'cursor-not-allowed');
+        btn.removeAttribute('aria-disabled');
       } else {
         status.textContent = '討論區連結尚未設定，請依授課教師公告。';
         btn.classList.add('opacity-50', 'cursor-not-allowed');
+        btn.setAttribute('aria-disabled', 'true');
       }
 
       container.innerHTML = discussionPrompts.map(p => `
@@ -2164,7 +2314,7 @@
           ? `<button onclick="openSingleCloudCard('${card.id}')" class="px-3.5 py-1.5 text-xs font-bold text-white bg-navy hover:bg-navy-light rounded-lg shadow-2xs transition-colors flex items-center gap-1.5">
                <i class="fa-solid fa-arrow-up-right-from-square"></i>開啟雲端連結
              </button>`
-          : `<span class="px-3.5 py-1.5 text-xs font-bold text-slate-500 bg-slate-200 rounded-lg flex items-center gap-1.5" title="${NOT_SET_TEXT}">
+          : `<span class="px-3.5 py-1.5 text-xs font-bold text-slate-700 bg-slate-200 rounded-lg flex items-center gap-1.5" title="${NOT_SET_TEXT}">
                <i class="fa-regular fa-clock"></i>連結尚未公布
              </span>`;
 
@@ -2175,7 +2325,7 @@
                 <span class="px-2.5 py-1 rounded-full text-xs font-bold ${badgeStyle} inline-flex items-center gap-1.5">
                   <i class="${badgeIcon}"></i>${card.platform}
                 </span>
-                <span class="text-[11px] text-slate-400 font-medium">更新：${card.updatedAt}</span>
+                <span class="text-[11px] text-slate-500 font-medium">更新：${card.updatedAt}</span>
               </div>
               <h4 class="font-bold text-base text-navy leading-snug">${card.title}</h4>
               <p class="text-xs text-slate-600 mt-2 leading-relaxed">${card.desc}</p>
