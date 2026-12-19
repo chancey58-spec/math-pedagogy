@@ -13,7 +13,7 @@
    改完按 Commit，約一分鐘後生效。
    ======================================================================== */
 var GOATCOUNTER_CODE = 'chancey-edu';   /* ← 在這裡填 GoatCounter 代碼 */
-var GA_MEASUREMENT_ID = '';  /* ← 或在這裡填 Google Analytics 評估 ID（G-XXXXXXXXXX） */
+var GA_MEASUREMENT_ID = 'G-F3LVW2NMM5';  /* ← 或在這裡填 Google Analytics 評估 ID（G-XXXXXXXXXX） */
 
 (function () {
   var host = location.hostname;
