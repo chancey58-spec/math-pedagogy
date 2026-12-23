@@ -10,7 +10,7 @@ GitHub Pages 靜態網站：https://chancey58-spec.github.io/math-pedagogy/
 2. 找到 `const SITE_LINKS = {`，把網址貼進對應的引號內，例如 `lmsUrl: 'https://moodle.example.edu.tw/course/view.php?id=123',`。
 3. 按「Commit changes」。約一分鐘後網站更新，所有學生看到的連結都會一致。
 
-留空的項目會顯示「尚未設定」，按鈕不會開啟任何網址。Google Drive 檔案請先設為「知道連結的任何人均可檢視」。
+學校平台、討論區、雲端總資料夾留空時，頁面不會出現該按鈕或區塊，填入網址後自動出現；範本留空時顯示「連結尚未公布」。Google Drive 檔案請先設為「知道連結的任何人均可檢視」。
 
 | 欄位 | 用途 |
 | --- | --- |
