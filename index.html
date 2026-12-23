@@ -141,7 +141,7 @@
           <i class="fa-solid fa-layer-group text-emerald-600"></i><span class="hidden xl:inline">2. 18 週理論與實務進度</span><span class="hidden md:inline xl:hidden">18 週進度</span><span class="md:hidden">18 週</span>
         </button>
         <button type="button" role="tab" aria-selected="false" aria-controls="tab-assignments" tabindex="-1" onclick="switchTab('assignments')" id="nav-assignments" class="nav-btn relative whitespace-nowrap px-1 py-2 md:px-4 md:py-3 text-xs md:text-base flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2 transition-colors hover:text-navy">
-          <i class="fa-solid fa-up-right-from-square text-blue-600"></i><span class="hidden xl:inline">3. 作業規範與學校平台傳送門</span><span class="hidden md:inline xl:hidden">作業與繳交</span><span class="md:hidden">作業</span>
+          <i class="fa-solid fa-up-right-from-square text-blue-600"></i><span class="hidden xl:inline">3. 作業規範與繳交檢核</span><span class="hidden md:inline xl:hidden">作業與繳交</span><span class="md:hidden">作業</span>
           <span id="badge-pending-count" class="absolute top-1 right-1 md:static text-[10px] md:text-xs leading-none md:leading-normal bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded-full">9</span>
         </button>
         <button type="button" role="tab" aria-selected="false" aria-controls="tab-interaction" tabindex="-1" onclick="switchTab('interaction')" id="nav-interaction" class="nav-btn whitespace-nowrap px-1 py-2 md:px-4 md:py-3 text-xs md:text-base flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2 transition-colors hover:text-navy">
@@ -407,7 +407,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- MODULE 3: 作業規範與學校平台傳送門 (Mode A: LMS Redirect & Self-Check)   -->
+    <!-- MODULE 3: 作業規範與繳交檢核 (Mode A: LMS Redirect & Self-Check)         -->
     <!-- ===================================================================== -->
     <section id="tab-assignments" role="tabpanel" aria-labelledby="nav-assignments" class="tab-content hidden fade-in space-y-6">
       <div class="bg-gradient-to-r from-navy via-navy-light to-slate-800 text-white rounded-2xl shadow-md p-6 sm:p-8">
@@ -427,12 +427,10 @@
             <p class="text-xs sm:text-sm text-slate-200 leading-relaxed" id="lms-portal-desc">
               本課程所有正式作業檔案（含每週單元任務、期中素養教案與期末完整教學檔案）均統一上傳至學校數位學習平台進行收件、防抄襲比對與 Rubrics 正式計分。
             </p>
-            <div class="text-xs text-amber-300 font-mono truncate max-w-xl pt-1" id="lms-portal-url-display">
-              <i class="fa-solid fa-link mr-1.5"></i><span>尚未設定</span>
-            </div>
+            <div data-needs-link="lmsUrl" class="hidden text-xs text-amber-300 font-mono truncate max-w-xl pt-1" id="lms-portal-url-display"></div>
           </div>
 
-          <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+          <div data-needs-link="lmsUrl" class="hidden flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
             <button onclick="openLmsPortal()" class="px-5 py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
               <i class="fa-solid fa-arrow-up-right-from-square"></i>前往學校平台繳交作業
             </button>
@@ -482,10 +480,10 @@
             <div>
               <span class="px-2.5 py-1 bg-blue-100 text-blue-800 text-xs font-bold rounded-lg">快速繳交導引</span>
               <h3 class="text-lg font-bold text-navy serif-title mt-2 flex items-center gap-2">
-                <i class="fa-solid fa-paper-plane text-amber-600"></i> 前往學校平台提交作業
+                <i class="fa-solid fa-paper-plane text-amber-600"></i> 繳交前確認作業規格
               </h3>
               <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                請先確認已從「下載中心」取得最新共用範本，完稿後點擊下方按鈕開啟貴校數位學習平台作業區進行上傳。
+                請先確認已從「下載中心」取得最新共用範本，完稿後上傳至貴校數位學習平台作業區。
               </p>
             </div>
 
@@ -496,7 +494,7 @@
             </div>
 
             <div class="space-y-2.5">
-              <button onclick="openSelectedAssignmentInLms()" class="w-full py-3.5 bg-navy hover:bg-navy-light text-white font-bold text-sm rounded-xl shadow transition-all flex items-center justify-center gap-2">
+              <button data-needs-link="lmsUrl" onclick="openSelectedAssignmentInLms()" class="hidden w-full py-3.5 bg-navy hover:bg-navy-light text-white font-bold text-sm rounded-xl shadow transition-all flex items-center justify-center gap-2">
                 <i class="fa-solid fa-arrow-up-right-from-square"></i> 開啟學校平台繳交此作業
               </button>
               <button onclick="switchTab('resources')" class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm rounded-xl transition-all flex items-center justify-center gap-2">
@@ -532,8 +530,7 @@
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
               請到<strong>學校平台的課程討論區</strong>張貼與回覆，全班與授課教師都看得到，紀錄也會保留到學期結束。下方是各週的討論起始題，可直接複製題目到討論區回應。
             </p>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span id="discussion-url-status" class="text-xs text-slate-500"></span>
+            <div data-needs-link="discussionUrl" class="hidden flex flex-wrap items-center justify-end gap-2">
               <button onclick="openDiscussionBoard()" id="btn-open-discussion" class="px-4 py-2 bg-navy hover:bg-navy-light text-white text-xs sm:text-sm font-bold rounded-xl shadow-xs transition-all flex items-center gap-1.5">
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>前往課程討論區
               </button>
@@ -648,7 +645,7 @@
     <!-- MODULE 5: 參考資料與下載中心 (Cloud Drive Link Mode)                  -->
     <!-- ===================================================================== -->
     <section id="tab-resources" role="tabpanel" aria-labelledby="nav-resources" class="tab-content hidden fade-in space-y-6">
-      <div class="bg-gradient-to-r from-navy via-navy-light to-slate-800 text-white rounded-2xl shadow-md p-6 sm:p-8">
+      <div data-needs-link="masterFolderUrl" class="hidden bg-gradient-to-r from-navy via-navy-light to-slate-800 text-white rounded-2xl shadow-md p-6 sm:p-8">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
           <div class="space-y-2.5 max-w-2xl">
             <div class="flex flex-wrap items-center gap-2">
@@ -663,9 +660,7 @@
             <p class="text-xs sm:text-sm text-slate-200 leading-relaxed" id="master-folder-desc">
               彙整本學期 18 週教材分析簡報、三大版本教科書對照表、官方領綱 PDF 及歷屆優良教案範例。點擊右側按鈕即可前往雲端資料夾檢視或下載最新檔案。
             </p>
-            <div class="text-xs text-amber-300 font-mono truncate max-w-xl pt-1" id="master-folder-url-display">
-              <i class="fa-solid fa-link mr-1.5"></i><span>尚未設定</span>
-            </div>
+            <div class="text-xs text-amber-300 font-mono truncate max-w-xl pt-1" id="master-folder-url-display"></div>
           </div>
 
           <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
@@ -772,7 +767,7 @@
     // =========================================================================
     // 0. 課程連結設定（授課教師請只改這一段）
     //    在 GitHub 網頁上開啟 index.html →「Edit」→ 把網址貼進下方引號內 → Commit。
-    //    留空（''）的項目，網站會顯示「尚未設定」，按鈕不會開啟任何網址。
+    //    學校平台、討論區、雲端總資料夾留空（''）時，頁面不會出現該按鈕或區塊；填入網址後自動出現。
     // =========================================================================
     const SITE_LINKS = {
       lmsName: '',            // 學校平台名稱，例：'Moodle 數位學習平台'
@@ -1424,6 +1419,7 @@
       renderRubricTable('midterm');
       renderCurriculumList();
       renderProgressSummary();
+      showConfiguredLinks();
       renderLmsPortalBanner();
       renderAssignmentsModule();
       renderForumPosts();
@@ -1795,7 +1791,7 @@
       const selectEl = document.getElementById('submit-assignment-select');
       selectEl.value = assignmentId;
       onSelectAssignmentChange();
-      showToast('已為您定位至該週作業規範與學校平台傳送門！', 'info');
+      showToast('已為您定位至該週作業規範！', 'info');
     }
 
     // =========================================================================
@@ -1867,9 +1863,9 @@
                 <button type="button" onclick="toggleAssignmentChecklist('${item.id}', event)" class="px-3 py-1.5 rounded-lg font-bold border transition-colors ${isDone ? 'bg-emerald-700 text-white border-emerald-600' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}">
                   <i class="fa-${isDone ? 'solid fa-square-check' : 'regular fa-square'} mr-1"></i>${isDone ? '已在學校平台繳交' : '標記為已繳交'}
                 </button>
-                <button type="button" onclick="event.stopPropagation(); openLmsPortal();" class="px-3 py-1.5 rounded-lg font-bold bg-navy/10 hover:bg-navy hover:text-white text-navy transition-colors">
+                ${SITE_LINKS.lmsUrl ? `<button type="button" onclick="event.stopPropagation(); openLmsPortal();" class="px-3 py-1.5 rounded-lg font-bold bg-navy/10 hover:bg-navy hover:text-white text-navy transition-colors">
                   前往平台 <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-[10px]"></i>
-                </button>
+                </button>` : ''}
               </div>
             </div>
           </div>
@@ -1933,18 +1929,6 @@
     function renderForumPosts() {
       const container = document.getElementById('forum-posts-container');
       document.getElementById('forum-post-count').textContent = `共 ${discussionPrompts.length} 題`;
-
-      const status = document.getElementById('discussion-url-status');
-      const btn = document.getElementById('btn-open-discussion');
-      if (SITE_LINKS.discussionUrl) {
-        status.textContent = '';
-        btn.classList.remove('opacity-50', 'cursor-not-allowed');
-        btn.removeAttribute('aria-disabled');
-      } else {
-        status.textContent = '討論區連結尚未設定，請依授課教師公告。';
-        btn.classList.add('opacity-50', 'cursor-not-allowed');
-        btn.setAttribute('aria-disabled', 'true');
-      }
 
       container.innerHTML = discussionPrompts.map(p => `
           <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-5">
@@ -2280,6 +2264,13 @@
     function loadCloudConfigFromStorage() {
       // 舊版曾把連結存在各自瀏覽器；連結現在統一寫在 SITE_LINKS，清除舊資料避免蓋掉。
       try { localStorage.removeItem(CLOUD_STORAGE_KEY); } catch (e) { /* ignore */ }
+    }
+
+    // 有設定網址的項目才顯示對應的按鈕或區塊
+    function showConfiguredLinks() {
+      document.querySelectorAll('[data-needs-link]').forEach(el => {
+        el.classList.toggle('hidden', !SITE_LINKS[el.dataset.needsLink]);
+      });
     }
 
     // LMS Portal Functions (Mode A)
