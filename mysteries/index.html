@@ -56,15 +56,15 @@ button.cover:focus-visible{outline-offset:-6px}
   var PLAYLIST='https://www.youtube.com/playlist?list=PLbEkhHD9GtkE';
   // 各集資料，依週次排列。url 貼上該集的 YouTube 網址（Shorts、watch、youtu.be 都可以）就能播放；留空則顯示「即將上架」。
   var CLIPS=[
-    {no:'001',title:'1/4 比 1/3 大？',ask:'小松鼠要選比較大的披薩，他為什麼選 1/4？',len:'1:48',url:'',week:6,unit:'fraction',topic:'分數意義'},
-    {no:'007',title:'2/3 和 3/4 一樣大？',ask:'兩座橋都「還差一塊」，蓋好的就一樣長嗎？',len:'2:11',url:'',week:6,unit:'fraction',topic:'分數意義'},
-    {no:'006',title:'分數越加越小？',ask:'1/2 加 1/3，小烏龜算出 2/5，他是怎麼算的？',len:'2:07',url:'',week:7,unit:'fraction-ops',topic:'分數運算'},
-    {no:'003',title:'0.28 比 0.3 長？',ask:'小青蛙想要最長的緞帶，他為什麼選 0.28 公尺？',len:'2:00',url:'',week:8,unit:'decimal',topic:'小數'},
-    {no:'004',title:'乘法一定越乘越大？',ask:'8 × 0.5 會比 8 大嗎？小刺蝟很有把握。',len:'2:01',url:'',week:8,unit:'decimal',topic:'小數'},
-    {no:'002',title:'圍籬一樣長，菜園就一樣大？',ask:'兩塊菜園的圍籬都是 16 公尺，面積也一樣嗎？',len:'1:51',url:'',week:10,unit:'measure',topic:'面積和周長'},
+    {no:'001',title:'1/4 比 1/3 大？',ask:'小松鼠要選比較大的披薩，他為什麼選 1/4？',len:'1:48',url:'https://www.youtube.com/shorts/03x9_gNziTw',week:6,unit:'fraction',topic:'分數意義'},
+    {no:'007',title:'2/3 和 3/4 一樣大？',ask:'兩座橋都「還差一塊」，蓋好的就一樣長嗎？',len:'2:11',url:'https://www.youtube.com/shorts/7URC-zwlSzQ',week:6,unit:'fraction',topic:'分數意義'},
+    {no:'006',title:'分數越加越小？',ask:'1/2 加 1/3，小烏龜算出 2/5，他是怎麼算的？',len:'2:07',url:'https://www.youtube.com/shorts/qcUJ4icw_NY',week:7,unit:'fraction-ops',topic:'分數運算'},
+    {no:'003',title:'0.28 比 0.3 長？',ask:'小青蛙想要最長的緞帶，他為什麼選 0.28 公尺？',len:'2:00',url:'https://www.youtube.com/shorts/-k5yfzio-kg',week:8,unit:'decimal',topic:'小數'},
+    {no:'004',title:'乘法一定越乘越大？',ask:'8 × 0.5 會比 8 大嗎？小刺蝟很有把握。',len:'2:01',url:'https://www.youtube.com/shorts/CnJvnItjvqo',week:8,unit:'decimal',topic:'小數'},
+    {no:'002',title:'圍籬一樣長，菜園就一樣大？',ask:'兩塊菜園的圍籬都是 16 公尺，面積也一樣嗎？',len:'1:51',url:'https://www.youtube.com/shorts/2hJuFT1suxQ',week:10,unit:'measure',topic:'面積和周長'},
     {no:'008',title:'面積一樣，周長就一樣？',ask:'兩塊花圃都是 12 平方公尺，圍籬也一樣長嗎？',len:'2:15',url:'',week:10,unit:'measure',topic:'面積和周長'},
     {no:'009',title:'邊越長，角就越大？',ask:'藍色的角和橘色的角，哪一個比較大？',len:'2:09',url:'',week:13,unit:'angle-solid',topic:'角'},
-    {no:'005',title:'等號就是寫答案？',ask:'8 + 4 = □ + 5，小企鵝為什麼填 12？',len:'2:04',url:'',week:15,unit:'early-algebra',topic:'等號'}
+    {no:'005',title:'等號就是寫答案？',ask:'8 + 4 = □ + 5，小企鵝為什麼填 12？',len:'2:04',url:'https://www.youtube.com/shorts/WaJdOHuhglo',week:15,unit:'early-algebra',topic:'等號'}
   ];
   function videoId(url){
     var m=url.match(/(?:youtu\.be\/|\/shorts\/|\/embed\/|[?&]v=)([\w-]{11})(?![\w-])/);
