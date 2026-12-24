@@ -29,6 +29,7 @@ GitHub Pages 靜態網站：https://chancey58-spec.github.io/math-pedagogy/
 - `assets/site.css`：主頁的版面樣式，由 Tailwind 預先產生，不再從外部 CDN 載入。
 - `tools/`：產生 `assets/site.css` 用的設定。修改 `index.html` 的 class 後，在 repo 根目錄執行 `npx tailwindcss@3 -c tools/tailwind.config.js -i tools/tailwind.input.css -o assets/site.css --minify`。
 - `fraction/`：第 6 週「分數的第一堂課」互動單元與可填寫操作單。
+- `mysteries/`：「數之謎」動畫短片專區。影片上傳 YouTube 後，在 `mysteries/index.html` 的 `CLIPS` 把各集網址貼進 `url` 的引號內（播放清單網址在 `PLAYLIST`）；留空的集數顯示「即將上架」。封面圖在 `mysteries/posters/`，影片檔不放進本 repo。
 
 ## 說明
 
